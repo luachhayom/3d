@@ -28,14 +28,14 @@ html[lang=he] span[lang=en],html[lang=en] span[lang=he]{display:none!important}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style><style>
-#demo{position:fixed;inset:0 0 auto;z-index:20;height:34px;display:flex;align-items:center;justify-content:center;padding:0 10px;background:var(--sun);color:var(--ink);font-weight:800;font-size:clamp(13px,3.7vw,16px);line-height:1;white-space:nowrap}
+#demo{position:fixed;inset:0 0 auto;z-index:45;height:34px;display:flex;align-items:center;justify-content:center;padding:0 10px;background:var(--sun);color:var(--ink);font-weight:800;font-size:clamp(13px,3.7vw,16px);line-height:1;white-space:nowrap}
 #stage #top{top:34px}
 </style></head><body>
 <div id="demo" role="note"><span lang="he">דוגמה בלבד. זה לא האתר של לוח היום</span><span lang="en">Sample only. This is not the Luach Hayom website</span></div>
 
 <style>
-#story{height:1870vh;position:relative}
-#toast{position:fixed;z-index:30;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,30px);width:max-content;max-width:calc(100vw - 32px);padding:16px 22px;border-radius:14px;background:var(--sun);color:var(--ink);font-weight:800;font-size:18px;line-height:1.35;text-align:center;box-shadow:0 10px 34px rgba(0,0,0,.45);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}#toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#story{height:880vh;position:relative}
+#toast{position:fixed;z-index:50;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,30px);width:max-content;max-width:calc(100vw - 32px);padding:16px 22px;border-radius:14px;background:var(--sun);color:var(--ink);font-weight:800;font-size:18px;line-height:1.35;text-align:center;box-shadow:0 10px 34px rgba(0,0,0,.45);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}#toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--night)}
 #poster{--p:100svh;--w:max(100vw,var(--p)*16/9);position:absolute;width:var(--w);height:calc(var(--w)*1104/1280);left:min(0px,max(100vw - var(--w),31vw - var(--w)*.31));top:calc((var(--p) - var(--w)*9/16)/2);background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/2wBDAQoKCg0MDRoPDxo3JR8lNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzf/wAARCABFAFADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDqJhFsAEaNmqX2SMtkwDk1a3KHycDFRT3yxgkDIArybXPUvbYkme0ji2+WAQPSsxJ7USkFFyegxWde63aeYRJKRU+j3+k3lyivOFfOBnvTcW2CaSLMyxzA4RQKggsbcsfMjQ1v3VnCgIj2uCM5FYrrGkuACPUVE04scPeRHPpllIvEKZ+lVBpdlG3MKkfStCS2x86O2frVfypZASG596nndyuVWI20bTZBuEKg+1VZdA01use01YRbhJDhh9DVkNIwwyBqvnZLikOtrhpmxvzmtGG33cMcZ71BHpgiXKHntU4vY9PjD3XCjvirgrPUibutDktc0zFw5khVlB4I71QsrfFyq21uofPBr0C5v9O1OxJtpI3btXMiJ0vB5O0P6jtW6UUZXkzp4oZrOzjMzLuIyeeageGOVxIRzXEeINWuIn8stI7A4zngUul+Jri2jCXC+YPWs5wvsaQlbc7Vl28Yz6VAWYchayYfEttNgOGQ+9bdtcRXUQeMhh3xWEos0UkVWVZwcDDiqhklhcjH4GtcKF521Dc2yTpwcN2NTZovmRU1fxHBZXhtt4R0/vDrXO+Jdca901ZEU5VsHae1dTrPh6x1VhLOpEn94daxf+EPiSYEzs0XdT3roVk7mF3bQ47SNYWCRmk3KPTPWtQ+J4QSYofm9a3JvC+mRhn8s49M1YsvDWmBQ3k7sjPNTJwk+pS9okcm+qQ3/meYhDn2qVLVpEDBDj6V1j6JaRO3kWq/XFa0dlGsMcexQe4Apxai3YlptXZ579kboFP5V0HhyOe0LNJkRnsa3nsUB4QflQbNih4wMU5NtBFWJw6tjB4NMlXaNy9O9VRbXEKjB3AnjFTw+aR844PUGsWuhotDRmYAnms2afJIU81NJOHOMVWkRSAcd+acmOMbEUxLoR7VZs1IgTPpUUgXyyV9KltsmFfpSW45bFu2P71lPcVMqgFm71URik6H14q2eCRnrWqZiwOOPpSjqB7Uxugp2ec+lUSCKF3egqopyCfU1YmbZAzZ5qsgO1R7VEnpYpdxLgbFUjqTUbqCD7CiioZsiNlHlGrEIAiSiikhS2Fm4aP/AHqtn7gNFFaIzewUh7D1oopkEV9xHimn7tFFJlo//9k=) 0 0/100% 100%}
 #poster img,#poster i{position:absolute;left:0;top:0;width:100%}#poster i{display:none;top:65.22%;width:68%;height:34.78%;background:url(table/x00.jpg) 0 0/100% 100%}
@@ -88,7 +88,7 @@ html[lang=he] span[lang=en],html[lang=en] span[lang=he]{display:none!important}
  <div class="cap"><h2><span lang="he">בעיתון עבה, המודעה נבלעת בעמוד 25 או 44</span><span lang="en">In a thick paper, your advert is lost on page 25 or 44</span></h2><p><span lang="he">מדפדפים, מדלגים, ומי בכלל הגיע לשם?</span><span lang="en">People flick, people skip, and who even got that far?</span></p></div>
  <div class="cap"><h2><span lang="he">בלוח היום, כל מודעה היא עמוד ראשון</span><span lang="en">In Luach Hayom, every advert is front page</span></h2><p><span lang="he">דף אחד, שני צדדים, מעוצב במיוחד כדי שכל אחד יראה את המודעה שלכם ולא יפספס.</span><span lang="en">One sheet, two sides, specially designed so that everyone sees your advert and nobody misses it.</span></p></div>
  <div class="cap"><h2><span lang="he">המודעה לא נשארת על הדף. היא נכנסת לראש</span><span lang="en">Your advert doesn't stay on the page. It stays in their mind</span></h2><p><span lang="he">בוקר שקט, קפה חם, ראש רגוע. ככה קוראים את המודעה שלכם, וככה זוכרים אותה.</span><span lang="en">A quiet morning, a hot coffee, a clear head. That is how people read your advert, and that is how they remember it.</span></p></div>
- <div class="cap"><h2><span lang="he">הופכים את הדף, וזה הצד השני</span><span lang="en">Turn it over, and there is another side</span></h2><p><span lang="he">ככה הגליון נראה משני הצדדים, מלמעלה עד למטה. גללו ובחרו את הגודל שלכם.</span><span lang="en">This is the luach on both sides, from top to bottom. Scroll on and choose your size.</span></p></div>
+ <div class="cap"><h2><span lang="he">הופכים את הדף, וזה הצד השני</span><span lang="en">Turn it over, and there is another side</span></h2><p><span lang="he">ככה הגליון נראה משני הצדדים, מלמעלה עד למטה. עכשיו בוחרים את הגודל שלכם.</span><span lang="en">This is the luach on both sides, from top to bottom. Now choose your size.</span></p></div>
 </div></section>
 
 <style>
@@ -110,12 +110,30 @@ html[lang=he] span[lang=en],html[lang=en] span[lang=he]{display:none!important}
 #grid h3{font-size:19px;line-height:1.25}
 #grid b{display:block;font-size:30px;font-weight:800;color:var(--blue);line-height:1.2;direction:ltr;text-align:right}html[lang=en] .cap .price,html[lang=en] #grid b{text-align:left}
 #grid span{font-size:15px}
+#grid .see{display:inline-flex;white-space:nowrap;align-items:center;gap:8px;margin-top:14px;min-height:40px;padding:0 16px;border-radius:99px;background:var(--blue);color:#fff;font-weight:800;font-size:15px}
+#grid .see *{font-size:15px}#grid a:hover .see{background:var(--deep)}
+#view{position:fixed;inset:0;z-index:40;display:none;background:#1c0f07 url(table/wood.jpg) 50% 0/max(1100px,100vw) auto;color:#fff;overscroll-behavior:contain;animation:table 46s linear infinite}
+#view.on{display:block}@keyframes table{to{background-position:50% calc(-1.45*max(1100px,100vw))}}
+#view::before,#view::after{content:"";position:absolute;inset:0;background:rgba(18,9,4,.34);pointer-events:none}#view::after{background:linear-gradient(to left,rgba(18,9,4,.94) 30%,rgba(18,9,4,0) 46%)}#vtext,#vtip{z-index:1}
+#vgl{position:absolute;inset:34px 0 0;touch-action:none;cursor:grab}#vgl:active{cursor:grabbing}#vgl canvas{display:block;width:100%;height:100%}
+#vtext{position:absolute;inset:0 0 0 auto;width:38%;padding:0 max(4vw,20px) 0 10px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;pointer-events:none}#vtext>*{pointer-events:auto}
+html[lang=en] #vtext{text-align:left}
+#vtext h2{font-size:clamp(28px,3.4vw,48px)}#vtext b{font-size:clamp(40px,5vw,72px);line-height:1.1;color:var(--sun);font-weight:800;direction:ltr}#vtext p{font-size:18px;margin-top:8px}
+#vrow{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+#view .ghost{background:rgba(18,9,4,.5);color:#fff;border:2px solid #fff;font:800 16px Rubik,Arial,sans-serif;cursor:pointer}#view .ghost:hover,#view .ghost[aria-pressed=true]{background:#fff;color:var(--ink)}
+#vtwo{display:none;gap:8px;margin-top:16px}#view.two #vtwo{display:flex}#vtwo .btn{min-height:44px;padding:0 16px}
+#vclose{position:absolute;top:50px;left:18px;z-index:2;width:52px;height:52px;padding:0;justify-content:center;border:0;cursor:pointer}#vclose svg{width:22px;height:22px}
+#vtip{position:absolute;z-index:1;left:31%;bottom:22px;transform:translateX(-50%);padding:8px 16px;border-radius:99px;background:rgba(18,9,4,.66);font-size:15px;white-space:nowrap;pointer-events:none;transition:opacity .4s}#view.on #vtip{animation:tip 6s forwards}@keyframes tip{0%,30%{opacity:0}40%,85%{opacity:1}100%{opacity:0}}#view.used #vtip{display:none}
+@media(max-width:760px){#view::after{background:linear-gradient(to top,rgba(18,9,4,.96) 170px,rgba(18,9,4,.8) 222px,transparent 300px)}#view.two::after{background:linear-gradient(to top,rgba(18,9,4,.96) 200px,rgba(18,9,4,.8) 256px,transparent 320px)}
+ #vtext{inset:auto 0 0;width:auto;height:230px;padding:0 20px 14px;justify-content:flex-end}
+ #vtext h2{font-size:25px}#vtext b{font-size:36px}#vtext p{font-size:15px;line-height:1.4;margin-top:2px}#vrow{margin-top:10px;flex-wrap:nowrap}#vrow .btn{padding:0 15px;min-height:46px;font-size:15px}
+ #vtwo{margin:0 0 8px}#vtip{left:50%;bottom:242px;font-size:14px}#view.two #vtip{bottom:262px}}
 footer{background:var(--deep);padding:clamp(40px,6vw,72px) max(5vw,16px)}
 footer>div{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;gap:24px 60px;justify-content:space-between;align-items:center}
 footer h2{font-size:clamp(28px,3.4vw,42px)}
 footer p{margin-top:8px}footer a:not(.btn){display:inline-block;padding:10px 0}
 </style>
-<section id="prices"><h2><span lang="he">בוחרים גודל ומזמינים</span><span lang="en">Choose a size and book</span></h2><p><span lang="he">הסימון הצהוב מראה כמה מקום המודעה תופסת בגליון.</span><span lang="en">The yellow shows how much of the luach your advert takes up.</span></p><ul id="grid"></ul></section>
+<section id="prices"><h2><span lang="he">לוחצים על גודל, והמודעה יוצאת מהגליון</span><span lang="en">Tap a size, and the advert rises off the page</span></h2><p><span lang="he">ככה תראו בתלת ממד איך כל גודל נראה בגליון אמיתי. הסימון הצהוב מראה כמה מקום הוא תופס.</span><span lang="en">See in 3D how every size looks on a real luach. The yellow shows how much space it takes.</span></p><ul id="grid"></ul></section>
 
 <style>
 #mail{position:relative;background:radial-gradient(60% 50% at 80% 90%,#0d5f9c,transparent),linear-gradient(#04213f,#064577);overflow:clip;padding:clamp(56px,8vw,120px) max(5vw,16px)}
@@ -200,6 +218,8 @@ footer p{margin-top:8px}footer a:not(.btn){display:inline-block;padding:10px 0}
 <footer><div><div><h2><span lang="he">רוצים לדבר איתנו?</span><span lang="en">Want to talk to us?</span></h2><p><span lang="he">המשרד פתוח בין 14:00 ל־18:00, ב־11 Oldhill St, London N16 6LH</span><span lang="en">The office is open 14:00 to 18:00, at 11 Oldhill St, London N16 6LH</span></p></div>
 <p><span lang="he">טלפון ווטסאפ: </span><span lang="en">Phone and WhatsApp: </span><span dir="ltr">020 3657 2230</span><br><span lang="he">אימייל: </span><span lang="en">Email: </span><span dir="ltr">info@luachhayom.com</span></p></div></footer>
 
+<div id="view" role="dialog" aria-modal="true" aria-labelledby="vname"><button id="vclose" class="btn" type="button" aria-label="סגירה, close"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 3l16 16M19 3L3 19" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button><div id="vgl"></div><div id="vtip"><span lang="he">גררו עם האצבע כדי לסובב</span><span lang="en">Drag to turn it</span></div>
+<div id="vtext"><div id="vtwo"><button class="btn ghost" type="button" data-v="full"><span lang="he">דוגמה לרוחב</span><span lang="en">Sideways</span></button><button class="btn ghost" type="button" data-v="full2"><span lang="he">דוגמה לאורך</span><span lang="en">Upright</span></button></div><h2 id="vname"></h2><b id="vprice"></b><p id="vnote"></p><div id="vrow"><a class="btn" data-demo href="#demo"><span lang="he">הזמן עכשיו</span><span lang="en">Book now</span></a><button class="btn ghost" id="vnext" type="button"><span lang="he">הגודל הבא</span><span lang="en">Next size</span></button></div></div></div>
 <div id="toast" role="status"></div>
 <script>{const b=document.getElementById('toast');let h;document.addEventListener('click',e=>{if(!e.target.closest('[data-demo]'))return;e.preventDefault();b.textContent=document.documentElement.lang=='en'?'This is only a sample. You cannot order or sign up here.':'זו רק דוגמה. אי אפשר להזמין או להירשם מכאן.';b.classList.add('on');clearTimeout(h);h=setTimeout(()=>b.classList.remove('on'),3200)})}</script>
 <script src="images.js"></script>
@@ -207,6 +227,7 @@ footer p{margin-top:8px}footer a:not(.btn){display:inline-block;padding:10px 0}
 <script>
 {
 const $=s=>document.querySelector(s),stage=$('#stage');
+const R3=(()=>{try{return !!document.createElement('canvas').getContext('webgl2')&&!!window.THREE}catch(e){return false}})();
 // every text is written in both languages; CSS shows the one that matches <html lang>
 const L=(he,en)=>`<span lang="he">${he}</span><span lang="en">${en}</span>`;
 // name, price, note, link slug, box on the mini sheet: top cm, height cm, half width?
@@ -227,26 +248,16 @@ const EN={line:['Classified line','Up to 15 words'],color:['Coloured classified 
  half:['Half page','15 cm wide, 20 cm high. Subject to space'],full:['Full page','15 cm wide, 40 cm high. Subject to space']};
 const SHORT={line:'Classi&shy;fied',color:'Coloured classi&shy;fied',dbl:'Double classi&shy;fied',sq1:'Small square',sq2:'Regular square',st1:'Small strip',st2:'Regular strip',st3:'High strip',half:'Half page',full:'Full page'};
 const pic=k=>`<div class="mini" aria-hidden="true"><img class="he" src="shop/${k}.webp" width="873" height="864" loading="lazy" alt=""><img class="en" src="shop/${k}-en.webp" width="873" height="864" loading="lazy" alt=""><p dir="ltr"${/lassi/.test(SHORT[k])?' class="long"':''}>${SHORT[k]}</p></div>`;
-$('#grid').innerHTML=Object.entries(P).map(([k,p])=>`<li><a data-demo href="#demo">${pic(k)}<div><h3>${L(p[0],EN[k][0])}</h3><b>${p[1]}</b>${L(p[2],EN[k][1])}</div></a></li>`).join('');
+$('#grid').innerHTML=Object.entries(P).map(([k,p])=>`<li><a data-view="${k}" ${R3?'role="button" href="#prices"':'data-demo href="#demo"'}>${pic(k)}<div><h3>${L(p[0],EN[k][0])}</h3><b>${p[1]}</b>${L(p[2],EN[k][1])}${R3?`<br><span class="see">${L('לראות ב־3D','See it in 3D')}</span>`:''}</div></a></li>`).join('');
 
 // Adverts that stand off the paper. box = x,y,w,h on a 583 x 1654 sheet; turn = printed sideways
 const ADS={
+ dbl:{s:0,box:[6.4,739.6,571.2,47.8]},sq1:{s:0,back:1,box:[9.7,288.6,278.4,172.5]},
  line:{s:0,box:[7,711,569,27]},color:{s:0,box:[6,681.6,571,28.8]},st1:{s:0,box:[12,824,560,66]},st2:{s:0,box:[11,446,561,111]},half:{s:0,box:[29,896,526,744]},
  sq2:{s:1,box:[11,791.5,278,193]},st3:{s:1,box:[12,989,559,187]},full:{s:1,back:1,turn:1,box:[12,14,557,1585]}};
-// Chapters after the first four
-const STOPS=[
- {k:'line',say:'משפט אחד קצר שאומר הכול. מתאים לדירה, לנהג, להשבת אבידה ועוד.',en:'One short sentence that says it all. Good for a flat, a driver, returning lost property and more.'},
- {k:'color',say:'אותה שורה, עם צבע שתופס את העין ראשון.',en:'The same line, with colour that catches the eye first.'},
- {k:'st1',say:'פס צר שרואים מיד, במחיר קטן.',en:'A slim strip that gets noticed, at a small price.'},
- {k:'st2',say:'לכל רוחב הגליון, עם לוגו, תמונה ומספר טלפון.',en:'Across the full width, with your logo, picture and phone number.'},
- {k:'half',say:'אי אפשר לפתוח את הגליון בלי לראות אתכם.',en:'Nobody can open the luach without seeing you.'},
- {k:'sq2',say:'מקום קבוע לעסק שלכם בלב הגליון.',en:'A place for your business in the heart of the luach.'},
- {k:'st3',say:'מקום לכותרת גדולה, לפרטים ולמספר.',en:'Room for a big headline, the details and your number.'},
- {k:'full',say:'מהיום כולם מדברים עליכם. צד שלם של הגליון, רק שלכם: לקמפיין גדול, להשקה, לכל מה שחייב להיכנס לכל אחד לראש.',en:'Get everyone talking about you. A whole side of the luach, only yours: for a big campaign, a launch, or anything that has to stick in every mind.'}];
 const add=h=>$('#stage').insertAdjacentHTML('beforeend',`<div class="cap">${h}</div>`);
-for(const a of STOPS){const p=P[a.k];add(`<h2>${L(p[0],EN[a.k][0])}</h2><div class="price">${p[1]}</div><p>${L(a.say+' '+p[2]+'.',a.en+' '+EN[a.k][1]+'.')}</p><a class="btn" data-demo href="#demo">${L('הזמן עכשיו','Book now')}</a>`)}
 add(`<h2>${L('מחר בבוקר, עם הקפה, יקראו גם עליכם','Tomorrow morning, over coffee, they will read about you too')}</h2><p>${L('בוחרים גודל, שולחים את המודעה, ואנחנו מדפיסים.','Choose a size, send us your advert, and we print it.')}</p><a class="btn" href="#prices">${L('לכל המחירים','All prices')}</a>`);
-stage.insertAdjacentHTML('beforeend','<a id="hot" data-demo href="#demo" tabindex="-1" aria-hidden="true"></a><button id="hint" type="button" aria-label="גללו למטה, scroll down">'+L('גללו למטה, זה רק מתחיל','Scroll down, it is only the start')+'<svg viewBox="0 0 24 30" aria-hidden="true"><path d="M4 5l8 8 8-8"/><path d="M4 17l8 8 8-8"/></svg></button><div id="bar"></div>');
+stage.insertAdjacentHTML('beforeend','<button id="hint" type="button" aria-label="גללו למטה, scroll down">'+L('גללו למטה, זה רק מתחיל','Scroll down, it is only the start')+'<svg viewBox="0 0 24 30" aria-hidden="true"><path d="M4 5l8 8 8-8"/><path d="M4 17l8 8 8-8"/></svg></button><div id="bar"></div>');
 // language: the button, #en in the address, and the last choice in this browser
 const setLang=(l,keep)=>{const h=document.documentElement;h.lang=l;h.dir=l=='en'?'ltr':'rtl';document.title=l=='en'?'Luach Hayom London':'לוח היום לונדון';
  $('#lang').setAttribute('aria-label',l=='en'?'לעברית':'Switch to English');
@@ -269,7 +280,7 @@ if(!R)document.body.classList.add('flat');else{
 const T=THREE,V=(x,y,z)=>new T.Vector3(x,y,z),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),
  mix=(a,b,t)=>a+(b-a)*t,ease=t=>{t=clamp(t);return t*t*(3-2*t)},step=(a,b,x)=>ease((x-a)/(b-a));
 $('#shade').before(R.domElement);R.setPixelRatio(2);T.ShaderChunk.map_fragment='#ifdef USE_MAP\n diffuseColor*=texture2D(map,vMapUv,-.6);\n#endif'; /* print stays crisp when the sheet is small */R.autoClear=false;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
-const S=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,80),tan=Math.tan(15*Math.PI/180);
+var vk;const S=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,80),tan=Math.tan(15*Math.PI/180);
 S.add(new T.HemisphereLight('#ffffff','#d8cdbf',1.95));
 const key=new T.DirectionalLight('#fff0da',1.9);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-3.4,right:3.4,top:3.4,bottom:-3.4,far:22});key.shadow.bias=-.0006;key.shadow.normalBias=.012;key.shadow.radius=6;S.add(key,key.target);
 
@@ -313,22 +324,22 @@ const spot=(o,[x,y,w,h],back)=>{const g=new T.Group(),z=back?-1:1;g.position.set
  const gap=new T.Mesh(new T.PlaneGeometry(w*U,h*VY),new T.MeshStandardMaterial({color:'#d9d2c6',roughness:1}));gap.receiveShadow=true;gap.position.z=.007;g.add(gap);g.up=new T.Group();g.add(g.up);g.gap=gap;o.flip.add(g);return g};
 // adverts in layers: a plate, and pieces with real thickness standing off it
 let ord=10;
-for(const k in ADS){const a=ADS[k],L=LAYERS[k],[,,bw,bh]=a.box;a.g=spot(SH[a.s],a.box,a.back);a.w=bw*U;a.h=bh*VY;const w=a.turn?a.h:a.w,h=a.turn?a.w:a.h,inn=new T.Group();if(a.turn)inn.rotation.z=Math.PI/2;a.g.up.add(inn);
- inn.add(board(w,h,.05,load(L.plate,1)));a.pieces=L.layers.map(l=>{const map=load(l.src),p=new T.Group(),geo=new T.PlaneGeometry(l.w*w,l.h*h),n=l.t+1;
+const raise=k=>{const a=ADS[k],L=LAYERS[k],[,,bw,bh]=a.box,tx=(i,q)=>{const t=load(i,q);a.tex.push(t);return t};a.tex=[];a.g=spot(SH[a.s],a.box,a.back);a.w=bw*U;a.h=bh*VY;const w=a.turn?a.h:a.w,h=a.turn?a.w:a.h,inn=new T.Group();if(a.turn)inn.rotation.z=Math.PI/2;a.g.up.add(inn);
+ inn.add(board(w,h,.05,tx(L.plate,1)));a.pieces=L.layers.map(l=>{const map=tx(l.src),p=new T.Group(),geo=new T.PlaneGeometry(l.w*w,l.h*h),n=l.t+1;
   const top=new T.MeshStandardMaterial({map,roughness:.7,transparent:true,alphaTest:l.t<3?.05:.3}),body=new T.MeshStandardMaterial({map,color:'#9a948c',roughness:.9,alphaTest:.5});
   for(let i=l.t<3?n:0;i<=n;i++){const m=new T.Mesh(geo,i==n?top:body);m.position.z=(i-n)*.0055;m.castShadow=i==n;m.receiveShadow=i==n;if(i==n)m.renderOrder=++ord;p.add(m)}
-  p.position.set((l.x+l.w/2-.5)*w,(.5-l.y-l.h/2)*h,.028);p.z=l.z;p.n=n*.0055;inn.add(p);return p})}
+  p.position.set((l.x+l.w/2-.5)*w,(.5-l.y-l.h/2)*h,.028);p.z=l.z;p.n=n*.0055;inn.add(p);return p})};
+for(const k in ADS)raise(k);
 
-const size=()=>{vw=stage.clientWidth;vh=stage.clientHeight;phone=vw<=760;ph=phone?vh*.66:vh;if(phone)more();R.setPixelRatio(phone?Math.min(3,Math.max(2,devicePixelRatio||1)):2);R.setSize(vw,vh,false);
- const d=Math.min(devicePixelRatio||1,phone?3:2);film.width=vw*d;film.height=vh*d;fx.setTransform(d,0,0,d,0,0);fx.imageSmoothingQuality='high';cam.aspect=vw/vh;cam.updateProjectionMatrix();
+const size=()=>{if(vk)return;vw=stage.clientWidth;vh=stage.clientHeight;phone=vw<=760;ph=phone?vh*.66:vh;if(phone)more();R.setPixelRatio(phone?Math.min(3,Math.max(2,devicePixelRatio||1)):2);R.setSize(vw,vh,false);
+ const d=Math.min(devicePixelRatio||1,phone?3:2);film.width=vw*d;film.height=vh*d;fx.setTransform(d,0,0,d,0,0);fx.imageSmoothingQuality='high';cam.clearViewOffset();cam.aspect=vw/vh;cam.updateProjectionMatrix();
  ortho.right=vw;ortho.bottom=vh;ortho.updateProjectionMatrix();dirty=true};
 const ro=new ResizeObserver(size);ro.observe(stage);
 // a screen point at distance d
 const at=(sx,sy,d)=>V((sx/vw-.5)*2*tan*d*cam.aspect,(.5-sy/vh)*2*tan*d,-d);
 const fit=(w,h,q=1)=>{const fw=(phone?.93:.47)*q,fh=(phone?.52:.8);return Math.max(h/(2*tan*fh),w/(2*tan*cam.aspect*fw))};
 let mx=0,my=0,sx_=0,sy_=0;addEventListener('pointermove',e=>{if(e.pointerType=='mouse'){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1}});
-const M0=4,iSwap=STOPS.findIndex(a=>a.k=='sq2')+M0,iFull=STOPS.length+M0-1;
-for(const k in ADS){const w=STOPS.map((x,i)=>x.k==k?i+M0:-1).filter(i=>i>0);ADS[k].from=w[0];ADS[k].to=w[w.length-1]}
+const M0=4;
 
 
 // a thick colour magazine full of adverts, three turns only. Every advert in it is made up. Hebrew order: the leaf turns from left to right
@@ -369,10 +380,10 @@ const magazine=()=>{const o=new T.Group(),mt=(no,b)=>new T.MeshStandardMaterial(
 const EXH=384/720;
 const WD={x:.309375,y:1.209375,w:1.04375,h:1.51328125,s:.32421875};let strip={},wood={},vel=0;hq[0].addEventListener('load',()=>{strip=get('table/strip.jpg');wood=get('table/wood.jpg')});
 // how far the table has moved up, in pixels. It ends on a whole number of planks, so the film is back in place for the landing
-const slideAt=(s,IW)=>{const all=Math.max(1,Math.round(5.6*vh/(IW*WD.h)))*IW*WD.h,A=3.15,B=N-1.12,a=.035*vh*(clamp(s,1,A)-1),x=clamp((s-A)/(B-A)),q=.1,k=x<q?x*x/(2*q):x>1-q?1-q-(1-x)*(1-x)/(2*q):x-q/2;return[a+(all-.035*vh*(A-1))*k/(1-q),all]};
+const slideAt=(s,IW)=>{const all=IW*WD.h,A=3.15,B=N-1.12,a=.035*vh*(clamp(s,1,A)-1),x=clamp((s-A)/(B-A)),q=.1,k=x<q?x*x/(2*q):x>1-q?1-q-(1-x)*(1-x)/(2*q):x-q/2;return[a+(all-.035*vh*(A-1))*k/(1-q),all]};
 // s runs over all chapters; the scene stands still on the table while the thick paper comes and goes
-const draw=(s,time)=>{const real=s<1?s:s<3?1+.2*(s-1):s<4?1.4+.6*(s-3):s-2;let t=Math.min(real,first?got<want&&real<N-3.7?2.2:99:got<want&&real>N-3.13?99:1.4); // t: 0 .. N-1, one unit per chapter
- const end=N-3,back_=step(end-.78,end-.12,t),out=step(1.45,2,t)*(1-back_),[X,Y,IW,IH]=place(),tm=calm?0:time,[sl,all]=slideAt(s,IW),fsl=s>N/2?sl-all:sl;
+const draw=(s,time)=>{const real=s<1?s:s<3?1+.2*(s-1):s<4?1.4+.6*(s-3):s-2;let t=Math.min(real,first?SH[0].tex[1].image?99:2.2:1.4); // t: 0 .. N-1, one unit per chapter
+ const end=N-3,back_=step(end-.78,end-.12,t),out=step(1.45,2,t)*(1-back_),[X,Y,IW,IH]=place(),tm=calm?0:time,[sl,all]=slideAt(s,IW),fsl=s>4?sl-all:sl;
  sx_+=(mx-sx_)*.07;sy_+=(my-sy_)*.07;
  // film
  const p=clamp((t-.1)/.86),i=Math.round(p*(NF-1));let im=p<=0?hq[0]:i>=NF-3&&hq[1].ok?hq[1]:fr[i];
@@ -393,28 +404,16 @@ const draw=(s,time)=>{const real=s<1?s:s<3?1+.2*(s-1):s<4?1.4+.6*(s-3):s-2;let t
  if(out<1)R.render(S2,ortho);
  if(t>.96){ // the crisp sheet covers the photographed one from the moment it lands
   const c=T0.sheet,px=X+IW*(c[0][0]+c[1][0]+c[2][0]+c[3][0])/4,py=Y+IH*(c[0][1]+c[2][1])/2-fsl,hp=IH*(c[2][1]-c[0][1]),P0=at(px,py,H*vh/(2*tan*hp));
-  const k=clamp(t-M0,0,STOPS.length-1),lo=Math.floor(k),hi=Math.min(lo+1,STOPS.length-1),e=step(.2,.8,k-lo),A=ADS[STOPS[lo].k],B=ADS[STOPS[hi].k],tl=step(M0-.5,M0,t)*(1-back_);
   const spin=Math.PI*(step(2.3,2.8,t)+step(3.3,3.72,t)); // the whole sheet turns to its other side, then back to the front
-  const land=step(iFull-.5,iFull-.05,t),fa=(a,s)=>a.turn?fit(4.5,1.9,phone?1:1.16):fit(a.w<1?1.5:1.8,Math.max(1.15,a.h+.45));
-  // the whole page stays in view while it turns over and back; the camera only comes close for the adverts and their prices
-  const d0=fit(2.0,H*(t>5?.95:phone?1.12:1.1));
-  const d=mix(d0,mix(fa(A,STOPS[lo]),fa(B,STOPS[hi]),e),tl),cyA=A.g.position.y*(A.turn?0:1),cyB=B.g.position.y*(B.turn?0:1),cyy=mix(0,mix(cyA,cyB,e),tl),cxx=mix(0,mix(A.w<1?A.g.position.x*.7:0,B.w<1?B.g.position.x*.7:0,e),tl);
-  const P1=at(vw*(phone?.5:.31),phone?vh*.37:vh*.52,d);
-  const sback=1-step(end-.8,end-.3,t),swA=step(iSwap-.7,iSwap-.25,t)*sback,sw=step(iSwap-.68,iSwap-.12,t)*sback,flip=step(iFull-.85,iFull-.4,t);
+  // the whole page stays in view while it turns over and back
+  const d=fit(2.0,H*(phone?1.12:1.1)),P1=at(vw*(phone?.5:.31),phone?vh*.37:vh*.52,d);
   const curl=Math.abs(Math.sin(spin))+.35*step(2.3,2.8,t)*(1-step(3.3,3.72,t)); // paper curls diagonally while it turns, and lies almost flat on its other side
-  const look=.20*sx_+(calm?0:.13*Math.sin(time*.55)),nod=.12*sy_+(calm?0:.05*Math.sin(time*.43));
-  const ty=(phone?.22:.34)*mix(1,.62,land)+look,tx=-.10+nod*.6-.16*land;
-  SH.forEach((o,n)=>{const off=n?1-sw:swA;o.tilt.visible=n?sw>.002&&t<end-.2:off<.998;if(!o.tilt.visible)return;
-   const target=V(P1.x-(cxx*Math.cos(ty)),P1.y-cyy*(1-(n?land:0))+(calm?0:2*tan*d*.028*Math.sin(2*Math.PI*s)),P1.z);
-   o.tilt.position.lerpVectors(n?target:P0,target,n?1:out).add(V((n?6.5:-6.5)*(phone?.5:1)*off,(n?-.8:1)*off,-3*off));
-   o.tilt.rotation.set((tx-clamp(vel*.2,-.34,.34))*out,ty*out+(n?1.7:-1.5)*off,.02*out+(n?-.3:.25)*off);
-   o.roll.rotation.z=n?-Math.PI/2*land:0;o.flip.rotation.y=n?Math.PI*flip:spin;
-   o.bend((n?.12*(1-land):out*(1-tl)*.7+.08*out*tl)+out*(1-land)*Math.min(.55,Math.abs(vel)*.3),tm*.5,n?0:curl)});
-  const op=step(.96,1,t);SH[0].m.forEach(m=>m.material.opacity=op);
-  for(const k in ADS){const a=ADS[k];let l=(a.from==M0?step(M0-.27,M0-.02,t):step(a.from-.6,a.from-.1,t))*(1-step(a.to+.25,a.to+.6,t));if(a.turn)l=step(a.from-.35,a.from,t)*(1-step(a.to+.12,a.to+.3,t));
-   a.g.visible=l>.001;if(!a.g.visible)continue;
-   a.g.up.position.z=.03+(a.h>1?.30:.42)*l;a.g.up.rotation.x=a.turn?0:-.09*l;a.g.up.scale.setScalar(1+.05*l);
-   a.pieces.forEach((p,i)=>{p.position.z=.028+p.n*l+p.z*(a.turn?1.15:a.h<.3?.75:1)*l*(calm?1:1+.10*Math.sin(time*1.1+i*1.7))})}
+  const look=.20*sx_+(calm?0:.13*Math.sin(time*.55)),nod=.12*sy_+(calm?0:.05*Math.sin(time*.43)),ty=(phone?.22:.34)+look,tx=-.10+nod*.6,o=SH[0];
+  SH.forEach((q,n)=>q.tilt.visible=!n);for(const k in ADS)ADS[k].g.visible=false;
+  const target=V(P1.x,P1.y+(calm?0:2*tan*d*.028*Math.sin(2*Math.PI*s)),P1.z);
+  o.tilt.position.lerpVectors(P0,target,out);o.tilt.rotation.set((tx-clamp(vel*.2,-.34,.34))*out,ty*out,.02*out);o.roll.rotation.z=0;o.flip.rotation.y=spin;
+  o.bend(out*.7+out*Math.min(.55,Math.abs(vel)*.3),tm*.5,curl);
+  const op=step(.96,1,t);o.m.forEach(m=>m.material.opacity=op);
   let KT=P1;
   if(s>1.1&&s<2.85){mag=mag||magazine();mag.visible=true;const dm=P0.length()*.78,w=2*tan*dm*cam.aspect*(phone?.84:.5)/(2*PW),hh=2*tan*dm*(phone?.46:.72)/PH,sc=Math.min(w,hh),i=step(1.2,1.6,s),o=step(2.42,2.8,s);
    const c=at(vw*(phone?.5:.31),vh*(phone?.385:.53),dm);mag.scale.setScalar(sc);mag.position.copy(c).add(V(-(1-i)*1.6*w*PW*2,o*2*tan*dm*1.1-(1-i)*.6+(s-2)*2*tan*dm*.05,(1-i+o)*.8));mag.rotation.set(-.30,(phone?.05:.12)+.08*sx_,(1-i)*.35-.02+o*.25);
@@ -424,15 +423,45 @@ const draw=(s,time)=>{const real=s<1?s:s<3?1+.2*(s-1):s<4?1.4+.6*(s-3):s-2;let t
  }
  t=real;
  caps.forEach((c,j)=>{const o=clamp(1-(Math.abs(s-j)-.28)/.14);c.style.opacity=o;c.style.visibility=o>.01?'visible':'hidden';const y=calm||j==0&&s<0?0:(j-s)*vh*(phone?.26:.55);c.style.transform=phone?`translateY(${y}px)`:`translateY(calc(-50% + ${y}px))`});
- const at_=STOPS[Math.round(t)-M0],hot=$('#hot');hot.style.display=at_&&Math.abs(t-Math.round(t))<.3?'block':'none';
  const hv=s<.22||(idle&&s<N-1.3),hs=s>=.22;hint.classList.toggle('small',hs);hint.style.opacity=hv?1:0;hint.style.visibility=hv?'visible':'hidden';$('#bar').style.transform=`scaleX(${s/(N-1)})`;
 };
-{const js=(u,cb)=>{const e=document.createElement('script');e.src=u;e.onload=cb;document.head.append(e)},go=()=>js('pix1.js',()=>js('pix2.js'));hq[0].ok?go():(hq[0].addEventListener('load',go),hq[0].addEventListener('error',go))}
+{const js=(u,cb)=>{const e=document.createElement('script');e.src=u;e.onload=cb;document.head.append(e)},go=()=>js('pix1.js',()=>js('pix2.js',()=>js('pix3.js')));hq[0].ok?go():(hq[0].addEventListener('load',go),hq[0].addEventListener('error',go))}
+
+// ---- a size, seen on the real luach: the sheet comes in, turns to the right side, and the advert rises out of it
+const view=$('#view'),vgl=$('#vgl'),KEYS=Object.keys(P);vk='';let vp=0,vlast=0,vy=0,vx=0,ry=0,rx=0,vfoc=null;
+// the second full page example is only loaded when somebody asks for a full page
+const second=()=>{if(ADS.full2)return;ADS.full2={s:2,back:1,box:[10.3,12.8,561.2,1629.5]};SH[2]=sheet(IMG.aFront,19);SH[2].tilt.visible=false;raise('full2');const e=document.createElement('script');e.src='pix4.js';document.head.append(e)};
+const vsize=()=>{const w=vgl.clientWidth,h=vgl.clientHeight;if(!w||!h)return;R.setPixelRatio(Math.min(innerWidth<=760?3:2,Math.max(1.5,devicePixelRatio||1)));R.setSize(w,h,false);const ph=innerWidth<=760,bw=ph?w:w*.62,bh=ph?h-(view.classList.contains('two')?256:222):h;cam.aspect=bw/bh;cam.setViewOffset(bw,bh,0,0,w,h)};
+const vready=()=>{const a=ADS[vk];return a&&SH[a.s].tex.every(t=>t.image)&&a.tex.every(t=>t.image)};
+const drawV=(time,p)=>{const a=ADS[vk],o=SH[a.s],as=cam.aspect,fitV=(w,h,q)=>Math.max(h/(2*tan*q),w/(2*tan*as*q)),e1=ease(p/.42),e2=ease((p-.34)/.52),l=ease((p-.5)/.5),big=a.h>3;
+ SH.forEach(q=>q.tilt.visible=q===o);if(mag)mag.visible=false;for(const k in ADS)ADS[k].g.visible=k==vk&&l>.001;
+ const d=mix(fitV(W*1.25,H,.86),a.turn?fitV(a.h*1.04,a.w*1.3,.93):big?fitV(W*1.2,H,.93):fitV(Math.max(a.w*1.17,1.0),Math.max(a.h*1.35,1.15),.96),e2);
+ const cx=(a.box[0]+a.box[2]/2)*U-W/2,cy=a.g.position.y,sway=calm?0:1;
+ o.tilt.rotation.set(-.16+rx+sway*.03*Math.sin(time*.6),(big?.20:.26)+ry+sway*.07*Math.sin(time*.5)-(1-e1)*2.4,(1-e1)*.25);
+ const flat=a.turn||big?0:e2,off=V(cx*flat,cy*flat,(big?.36:.55)*l).applyEuler(o.tilt.rotation);
+ o.tilt.position.set(-off.x,-off.y-(1-e1)*2.4*tan*d,-d-off.z);
+ o.roll.rotation.z=a.turn?-Math.PI/2*e2:0;o.flip.rotation.y=a.back?Math.PI:0;o.bend(.16*(1-e2)+.05,time*.5*sway,.35*(1-e1));o.m.forEach(m=>m.material.opacity=1);
+ a.g.up.position.z=.03+(big?.34:.5)*l;a.g.up.rotation.x=a.turn||big?0:-.10*l;a.g.up.scale.setScalar(1+(big?.02:.07)*l);
+ a.pieces.forEach((q,i)=>{q.position.z=.028+q.n*l+q.z*(a.h<.3?.75:1.1)*l*(1+sway*.1*Math.sin(time*1.1+i*1.7))});
+ const c=V(0,0,-d);key.target.position.copy(c);key.position.copy(c).add(V(-4.2,5,7));R.clear();R.render(S,cam)};
+const vshow=k=>{if(k=='full2'||k=='full')second();vk=k;vp=0;vx=vy=rx=ry=0;const b=k=='full2'?'full':k;view.classList.toggle('two',b=='full');view.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==k));
+ $('#vname').innerHTML=L(P[b][0],EN[b][0]);$('#vprice').textContent=P[b][1];$('#vnote').innerHTML=L(P[b][2],EN[b][1]);vsize()};
+const vopen=k=>{vfoc=document.activeElement;view.classList.add('on');document.documentElement.style.overflow='hidden';vgl.append(R.domElement);vshow(k);try{history.pushState({view:1},'')}catch(e){}$('#vclose').focus({preventScroll:true})};
+const vhide=()=>{if(!vk)return;vk='';view.classList.remove('on');document.documentElement.style.overflow='';$('#shade').before(R.domElement);SH.forEach(o=>{o.tilt.visible=false;o.roll.rotation.z=0});for(const k in ADS)ADS[k].g.visible=false;size();vfoc?.focus?.({preventScroll:true})};
+const vclose=()=>{if(history.state?.view)history.back();else vhide()};
+addEventListener('popstate',vhide);$('#vclose').onclick=vclose;addEventListener('keydown',e=>{if(vk&&e.key=='Escape')vclose()});
+$('#vnext').onclick=()=>{const i=KEYS.indexOf(vk=='full2'?'full':vk);vshow(KEYS[(i+1)%KEYS.length])};
+view.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>vshow(b.dataset.v));
+$('#grid').addEventListener('click',e=>{const a=e.target.closest('[data-view]');if(a){e.preventDefault();e.stopPropagation();vopen(a.dataset.view)}});
+{let on=null;vgl.onpointerdown=e=>{on=[e.clientX,e.clientY,vy,vx];try{vgl.setPointerCapture(e.pointerId)}catch(x){}view.classList.add('used')};vgl.onpointermove=e=>{if(on){vy=clamp(on[2]+(e.clientX-on[0])*.006,-1.15,1.0);vx=clamp(on[3]+(e.clientY-on[1])*.004,-.6,.7)}};vgl.onpointerup=vgl.onpointercancel=()=>{on=null}}
+new ResizeObserver(()=>{if(vk)vsize()}).observe(vgl);
+window.__view=(k,p)=>{if(!vk)vopen(k);else if(vk!=k)vshow(k);window.__vhold=true;drawV(6,p)};
 const story=$('#story'),goal=()=>{const r=story.getBoundingClientRect();return clamp(-r.top/(r.height-stage.clientHeight))*(N-1)};
 let cur=0,last=0,moved=0,idle=false;const hint=$('#hint');size();cur=goal();addEventListener('scroll',()=>{moved=performance.now()},{passive:true});
 hint.onclick=()=>{const u=(story.offsetHeight-stage.clientHeight)/(N-1),top=story.getBoundingClientRect().top+scrollY;scrollTo({top:top+(Math.floor(goal()+.15)+1)*u,behavior:calm?'auto':'smooth'})};
 window.__draw=t=>{window.__hold=true;draw(t,6)};
-const loop=ms=>{requestAnimationFrame(loop);if(window.__hold)return;const dt=Math.min(.05,(ms-last)/1000);last=ms;
+const loop=ms=>{requestAnimationFrame(loop);if(vk){if(window.__vhold)return;const q=Math.min(.05,(ms-vlast)/1000);vlast=ms;if(vready())vp=calm?1:Math.min(1,vp+q/2.3);ry+=(vy-ry)*Math.min(1,q*9);rx+=(vx-rx)*Math.min(1,q*9);if(vready())drawV(ms/1000,vp);else R.clear();return}
+ if(window.__hold)return;const dt=Math.min(.05,(ms-last)/1000);last=ms;
  const g=goal();if(story.getBoundingClientRect().bottom<0)return;
 const nap=ms-moved;idle=nap>2600;const peek=!calm&&g<.004&&first&&nap>2600?.2*Math.max(0,Math.sin((nap-2600)/5200*2*Math.PI))**2*(((nap-2600)/5200)%1<.5):0;
  const was=cur;cur=calm?g:peek?peek:Math.abs(g-cur)<.0005?g:cur+(g-cur)*(1-Math.exp(-dt*8));
