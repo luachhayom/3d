@@ -331,18 +331,31 @@ const M0=4,iSwap=STOPS.findIndex(a=>a.k=='sq2')+M0,iFull=STOPS.length+M0-1;
 for(const k in ADS){const w=STOPS.map((x,i)=>x.k==k?i+M0:-1).filter(i=>i>0);ADS[k].from=w[0];ADS[k].to=w[w.length-1]}
 
 
-// a thick newspaper that is leafed through as far as page 44. Hebrew order: the leaf turns from left to right
-const LEAF=[[3,4],[9,10],[17,18],[25,26],[31,32],[39,40],[43,44]],PW=1,PH=1.4;let mag=null;
-const page=no=>{const c=document.createElement('canvas');c.width=640;c.height=896;const g=c.getContext('2d'),he=['הקהילה','היום','בלונדון','אמר','השבוע','חדש','מודיעים','לציבור','עוד','פרטים','מועצה','מקומית','ערב','מחר','נמסר','כי','לאחר','מאות','השתתפו','עם','אוטובוס','מזג','האוויר','מבצע','חנות','רחוב','דירה','להשכרה','טלפון','נהג'];let q=no*7919;const rnd=()=>(q=(q*16807)%2147483647)/2147483647,w=()=>he[rnd()*he.length|0],ADV=['דירה להשכרה','נהג לשדה','מבצע השבוע','תיקון מחשבים','הובלות','קורס נגינה','חנות חדשה','ניקיון בתים','רכב למכירה','מטבחים','חשמלאי','שיפוצים'],HD=['עבודות בכביש הראשי','מזג האוויר ישתנה','חנות חדשה ברחוב','שינוי באוטובוסים','עדכון מהמועצה','המחירים השבוע','עוד על הפרויקט'];let an=no*5;
- g.fillStyle='#ece7db';g.fillRect(0,0,640,896);g.direction='rtl';g.textAlign='right';g.fillStyle='#26221d';g.fillRect(34,30,572,3);g.font='800 30px Rubik,Arial,sans-serif';
- const left=no%2;g.textAlign=left?'left':'right';g.font='800 48px Rubik,Arial,sans-serif';g.fillText(no,left?34:606,72);g.textAlign='center';g.font='500 17px Rubik,Arial,sans-serif';g.fillText(['חדשות','קהילה','כללי','מודעות'][no%4],320,64);g.fillRect(34,80,572,1.5);
- const mine=no==25||no==44,text=(x,y,W,h)=>{g.save();g.beginPath();g.rect(x,y,W,h);g.clip();g.textAlign='right';g.fillStyle='#4a453d';g.font='14px Rubik,Arial,sans-serif';for(let l=y+13;l<y+h;l+=18){let s='';while(g.measureText(s).width<W+20)s+=w()+' ';g.fillText(s,x+W,l)}g.restore()},
- ad=(x,y,W,h)=>{const d=rnd()<.45;g.fillStyle=d?'#3b3731':'#ddd6c6';g.fillRect(x,y,W,h);g.strokeStyle='#2c2823';g.lineWidth=2;g.strokeRect(x,y,W,h);g.fillStyle=d?'#ece7db':'#2c2823';g.textAlign='center';g.font=`800 ${Math.min(30,h*.24)}px Rubik,Arial,sans-serif`;g.fillText(ADV[an++%12],x+W/2,y+h*.47,W-16);g.font=`500 ${Math.min(17,h*.15)}px Rubik,Arial,sans-serif`;g.fillText(w()+' '+w()+' '+w(),x+W/2,y+h*.72,W-16)};
- g.fillStyle='#1d1a16';g.textAlign='right';g.font='800 46px Rubik,Arial,sans-serif';g.fillText(HD[no%7],606,138,572);
- text(422,164,184,300);text(228,164,184,300);if(no%3){const G=g.createLinearGradient(34,164,218,330);G.addColorStop(0,'#8d867a');G.addColorStop(.5,'#b9b1a2');G.addColorStop(1,'#5b554b');g.fillStyle=G;g.fillRect(34,164,184,170);text(34,346,184,118)}else text(34,164,184,300);
- for(let r=0;r<3;r++)for(let k=0;k<3;k++){const x=34+k*194,y=484+r*128;if(mine&&r==1&&k==1){g.fillStyle='#eadf9c';g.fillRect(x,y,184,118);g.strokeStyle='#2c2823';g.lineWidth=4;g.strokeRect(x+2,y+2,180,114);g.fillStyle='#0b2b45';g.textAlign='center';g.font='800 34px Rubik,Arial,sans-serif';g.fillText('המודעה',x+92,y+52);g.fillText('שלכם',x+92,y+92)}else rnd()<.7?ad(x,y,184,118):text(x,y,184,118)}
+// a thick colour magazine full of adverts, three turns only. Every advert in it is made up. Hebrew order: the leaf turns from left to right
+const LEAF=[[11,12],[25,26],[43,44]],PW=1,PH=1.4;let mag=null;
+const page=no=>{const c=document.createElement('canvas');c.width=768;c.height=1075;const g=c.getContext('2d'),W=768,F='Rubik,Arial,sans-serif';g.direction='rtl';g.textAlign='center';g.textBaseline='middle';
+ const box=(x,y,w,h,r=0)=>{g.beginPath();g.roundRect(x,y,w,h,r)},say=(t,x,y,s,col,wt=800,max)=>{g.fillStyle=col;g.font=`${wt} ${s}px ${F}`;g.fillText(t,x,y,max)},
+  burst=(x,y,r,col,a,b,tc='#fff')=>{g.save();g.translate(x,y);g.rotate(-.15);g.beginPath();for(let i=0;i<32;i++){const q=i%2?r*.86:r,t=i*Math.PI/16;g.lineTo(Math.cos(t)*q,Math.sin(t)*q)}g.closePath();g.fillStyle=col;g.fill();say(a,0,-r*.12,r*.62,tc,800,r*1.6);say(b,0,r*.42,r*.25,tc,500,r*1.5);g.restore()},
+  photo=(x,y,w,h)=>{const m=hq[0],k=m.width/2880;if(m.ok){g.save();box(x,y,w,h);g.clip();const sw=1000*k,sh=sw*h/w;g.drawImage(m,500*k,250*k,sw,Math.min(sh,860*k),x,y,w,h*Math.min(1,860*k/sh));g.restore()}},
+  shade=(x,y,w,h,a,b)=>{const q=g.createLinearGradient(x,y,x+w*.4,y+h);q.addColorStop(0,a);q.addColorStop(1,b);g.fillStyle=q;g.fillRect(x,y,w,h)};
+ // small made-up shapes for the adverts
+ const icon={sofa(x,y,s,q){g.fillStyle=q;box(x-s,y-s*.55,s*2,s*.8,s*.2);g.fill();box(x-s*1.2,y-s*.2,s*.42,s*.75,s*.16);g.fill();box(x+s*.78,y-s*.2,s*.42,s*.75,s*.16);g.fill();g.fillStyle='rgba(0,0,0,.18)';box(x-s*.76,y+.02*s,s*.74,s*.34,s*.08);g.fill();box(x+s*.02,y+.02*s,s*.74,s*.34,s*.08);g.fill()},
+  car(x,y,s,q){g.fillStyle=q;box(x-s*1.2,y-s*.1,s*2.4,s*.5,s*.16);g.fill();box(x-s*.7,y-s*.52,s*1.35,s*.6,s*.24);g.fill();g.fillStyle='rgba(255,255,255,.75)';box(x-s*.56,y-s*.4,s*.5,s*.3,s*.08);g.fill();box(x+s*.04,y-s*.4,s*.46,s*.3,s*.08);g.fill();for(const d of[-.66,.66]){g.fillStyle='#16181c';g.beginPath();g.arc(x+d*s,y+s*.42,s*.25,0,7);g.fill();g.fillStyle='#aab1ba';g.beginPath();g.arc(x+d*s,y+s*.42,s*.11,0,7);g.fill()}},
+  lamp(x,y,s,q){g.fillStyle=q;g.beginPath();g.arc(x,y-s*.2,s*.55,0,7);g.fill();g.fillStyle='#6b7280';box(x-s*.24,y+s*.3,s*.48,s*.36,s*.08);g.fill()},
+  bag(x,y,s,q){g.strokeStyle=q;g.lineWidth=s*.11;g.beginPath();g.arc(x,y-s*.4,s*.32,Math.PI,0);g.stroke();g.fillStyle=q;box(x-s*.65,y-s*.4,s*1.3,s*1.1,s*.1);g.fill()},
+  house(x,y,s,q){g.fillStyle=q;g.beginPath();g.moveTo(x-s,y);g.lineTo(x,y-s*.8);g.lineTo(x+s,y);g.fill();box(x-s*.74,y-s*.05,s*1.48,s*.85);g.fill();g.fillStyle='rgba(255,255,255,.8)';box(x-s*.16,y+s*.25,s*.32,s*.55);g.fill();box(x-s*.56,y+s*.14,s*.28,s*.28);g.fill();box(x+s*.28,y+s*.14,s*.28,s*.28);g.fill()}};
+ const A=[['ספות ופינות אוכל','עד הבית, בהתאמה אישית','sofa','#7a1f3d','#c23b5e','#ffd9a0'],['נעליים לכל המשפחה','הקולקציה החדשה הגיעה','bag','#0f5f6b','#1c9a9c','#ffe08a'],['טיפול לרכב','בלי תור ובלי המתנה','car','#1d2a52','#3f61b8','#ff8b5c'],['תאורה לבית','מאות דגמים במקום אחד','lamp','#40305e','#7a55a8','#ffd34d'],['דירות חדשות','פרטים במשרד המכירות','house','#205a3a','#48a06a','#fff0c2'],['הכול לתינוק','מתנה בכל קנייה','bag','#b0472a','#ec8a4c','#fff']];
+ const ad=(i,x,y,w,h)=>{const[a,b,k,c1,c2,c3]=A[i%6];shade(x,y,w,h,c1,c2);const wide=w>h*1.25,s=Math.min(w,h);if(wide){const q=Math.min(h,w*.5);icon[k](x+w*.2,y+h*.56,q*.22,c3);say(a,x+w*.65,y+h*.5-q*.12,q*.2,'#fff',800,w*.58);say(b,x+w*.65,y+h*.5+q*.14,q*.105,'#fff',500,w*.58)}else{icon[k](x+w*.5,y+h*.36,s*.24,c3);say(a,x+w/2,y+h*.68,s*.13,'#fff',800,w*.9);say(b,x+w/2,y+h*.83,s*.07,'#fff',500,w*.88)}};
+ const mine=(x,y,w,h)=>{g.fillStyle='#ffe93b';g.fillRect(x,y,w,h);g.strokeStyle='#0b2b45';g.lineWidth=5;g.strokeRect(x+4,y+4,w-8,h-8);say('המודעה',x+w/2,y+h*.35,h*.27,'#0b2b45');say('שלכם',x+w/2,y+h*.67,h*.27,'#0b2b45')};
+ g.fillStyle='#fff';g.fillRect(0,0,W,1075);const gap=10,M=24;
+ if(no==25||no==44){const o=no==44?3:0,cw=(W-2*M-2*gap)/3,top=84;ad(o+2,M,top,W-2*M,300);burst(M+62,top+62,66,'#d91f2b','50%','הנחה');
+  for(let r=0;r<3;r++)for(let k=0;k<3;k++){const x=M+k*(cw+gap),y=top+310+r*214;r==1&&k==1?mine(x,y,cw,204):ad(o+r*3+k+(r>1),x,y,cw,204)}}
+ else if(no==2||no==26){photo(0,84,W,640);shade(0,724,W,351,'#4a2412','#8a4a22');say('בית קפה חדש',W/2,810,84,'#fff');say('קפה טרי, מאפים חמים ואווירה טובה',W/2,890,36,'#ffe3bd',500);burst(140,650,104,'#d91f2b','1+1','כל הבוקר');say('פתוח מהבוקר עד הערב',W/2,980,34,'#ffd34d')}
+ else if(no==12||no==45){ad(no,M,84,W-2*M,470);ad(no+2,M,564,(W-2*M-gap)/2,480);ad(no+3,M+(W-2*M+gap)/2,564,(W-2*M-gap)/2,480);burst(M+82,166,78,'#e8b400','חדש','עכשיו','#1d1a16')}
+ else{ad(no,M,84,W-2*M,620);burst(M+100,186,94,'#d91f2b','30%','הנחה');ad(no+1,M,714,W-2*M,160);ad(no+4,M,884,W-2*M,160)}
+ g.fillStyle='#fff';g.fillRect(0,0,W,76);const left=no%2;g.textAlign=left?'left':'right';say(no,left?28:W-28,42,58,'#111');g.textAlign='center';say('מודעות',W/2,42,24,'#777',500);
  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=R.capabilities.getMaxAnisotropy();return t};
-const magazine=()=>{const o=new T.Group(),mt=(no,b)=>new T.MeshStandardMaterial({map:page(no),roughness:.95,side:b?T.BackSide:T.FrontSide}),base=new T.PlaneGeometry(PW,PH,22,1),uu=base.attributes.uv;
+const magazine=()=>{const o=new T.Group(),mt=(no,b)=>new T.MeshStandardMaterial({map:page(no),roughness:.62,side:b?T.BackSide:T.FrontSide}),base=new T.PlaneGeometry(PW,PH,22,1),uu=base.attributes.uv;
  const leaf=(f,b)=>{const g=base.clone(),h=base.clone(),v=h.attributes.uv;for(let i=0;i<v.count;i++)v.setX(i,1-v.getX(i));const l={g:[g,h]};[[g,f,0],[h,b,1]].forEach(([q,no,s])=>{if(!no)return;const m=new T.Mesh(q,mt(no,s));m.castShadow=m.receiveShadow=true;m.frustumCulled=false;o.add(m)});return l};
  const edge=new T.MeshStandardMaterial({color:'#cfc8b8',roughness:1}),lines=(()=>{const c=document.createElement('canvas');c.width=4;c.height=64;const g=c.getContext('2d');for(let i=0;i<64;i++){g.fillStyle=i%4<1?'#8f8778':i%4<2?'#c4bcab':'#e4decf';g.fillRect(0,i,4,1)}const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return new T.MeshStandardMaterial({map:t,roughness:1})})();
  const blk=x=>{const m=new T.Mesh(new T.BoxGeometry(PW*.995,PH*.995,1),[lines,lines,lines,lines,edge,edge]);m.position.x=x*PW/2;m.castShadow=m.receiveShadow=true;o.add(m);return m},L_=blk(-1),R_=blk(1),TH=.16;
@@ -405,7 +418,7 @@ const draw=(s,time)=>{const real=s<1?s:s<3?1+.2*(s-1):s<4?1.4+.6*(s-3):s-2;let t
   let KT=P1;
   if(s>1.1&&s<2.85){mag=mag||magazine();mag.visible=true;const dm=P0.length()*.78,w=2*tan*dm*cam.aspect*(phone?.84:.5)/(2*PW),hh=2*tan*dm*(phone?.46:.72)/PH,sc=Math.min(w,hh),i=step(1.2,1.6,s),o=step(2.42,2.8,s);
    const c=at(vw*(phone?.5:.31),vh*(phone?.385:.53),dm);mag.scale.setScalar(sc);mag.position.copy(c).add(V(-(1-i)*1.6*w*PW*2,o*2*tan*dm*1.1-(1-i)*.6+(s-2)*2*tan*dm*.05,(1-i+o)*.8));mag.rotation.set(-.30,(phone?.05:.12)+.08*sx_,(1-i)*.35-.02+o*.25);
-   mag.turn(calm?(s<2.05?3:7):3*clamp((s-1.6)/.26)+4*clamp((s-2.04)/.2));KT=c}else if(mag)mag.visible=false;
+   mag.turn(calm?(s<2.05?1:3):clamp((s-1.6)/.22)+2*clamp((s-2.05)/.22));KT=c}else if(mag)mag.visible=false;
   key.target.position.copy(KT);key.position.copy(KT).add(V(-4.2,5,7));
   R.render(S,cam);
  }
