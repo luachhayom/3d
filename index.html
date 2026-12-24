@@ -102,7 +102,7 @@ html[lang=he] span[lang=en],html[lang=en] span[lang=he]{display:none!important}
 #grid a>div:last-child{padding:16px 18px 20px}
 #grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 #prices>#grid{max-width:1080px}
-@media(min-width:760px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:26px}#grid li:last-child{grid-column:2}}
+@media(min-width:760px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:26px}#grid li:last-child:nth-child(3n+1){grid-column:2}}
 /* the shop's own pictures; in English the title is written over the picture without the Hebrew one */
 .mini{position:relative;container-type:inline-size;background:#fff}.mini img{display:block;width:100%;height:auto}
 .mini p{position:absolute;right:4%;top:26%;width:46%;margin:0;color:#034c84;font-weight:800;font-size:11.6cqw;line-height:.98;letter-spacing:-.03em;text-align:left;text-wrap:initial}
@@ -112,7 +112,7 @@ html[lang=he] span[lang=en],html[lang=en] span[lang=he]{display:none!important}
 #grid span{font-size:15px}
 #grid .see{display:inline-flex;white-space:nowrap;align-items:center;gap:8px;margin-top:14px;min-height:40px;padding:0 16px;border-radius:99px;background:var(--blue);color:#fff;font-weight:800;font-size:15px}
 #grid .see *{font-size:15px}#grid a:hover .see{background:var(--deep)}
-#view{position:fixed;inset:0;z-index:40;display:none;background:#1c0f07 url(table/wood.jpg) 50% 0/max(1100px,100vw) auto;color:#fff;overscroll-behavior:contain;animation:table 46s linear infinite}
+#view{touch-action:none;user-select:none;-webkit-user-select:none;position:fixed;inset:0;z-index:40;display:none;background:#1c0f07 url(table/wood.jpg) 50% 0/max(1100px,100vw) auto;color:#fff;overscroll-behavior:contain;animation:table 46s linear infinite}
 #view.on{display:block}@keyframes table{to{background-position:50% calc(-1.45*max(1100px,100vw))}}
 #view::before,#view::after{content:"";position:absolute;inset:0;background:rgba(18,9,4,.34);pointer-events:none}#view::after{background:linear-gradient(to left,rgba(18,9,4,.94) 30%,rgba(18,9,4,0) 46%)}#vtext,#vtip{z-index:1}
 #vgl{position:absolute;inset:34px 0 0;touch-action:none;cursor:grab}#vgl:active{cursor:grabbing}#vgl canvas{display:block;width:100%;height:100%}
@@ -123,12 +123,13 @@ html[lang=en] #vtext{text-align:left}
 #view .ghost{background:rgba(18,9,4,.5);color:#fff;border:2px solid #fff;font:800 16px Rubik,Arial,sans-serif;cursor:pointer}#view .ghost:hover,#view .ghost[aria-pressed=true]{background:#fff;color:var(--ink)}
 #vzoom{display:flex;margin-bottom:18px;border:2px solid #fff;border-radius:12px;overflow:hidden;background:rgba(18,9,4,.5)}#vzoom button{min-height:44px;padding:0 16px;border:0;background:none;color:#fff;font:800 15px Rubik,Arial,sans-serif;white-space:nowrap;cursor:pointer}#vzoom button+button{border-inline-start:2px solid #fff}#vzoom button:hover{background:rgba(255,255,255,.18)}#vzoom button[aria-pressed=true]{background:#fff;color:var(--ink)}#view.two #vzoom{display:none}
 #vtwo{display:none;gap:8px;margin-top:16px}#view.two #vtwo{display:flex}#vtwo .btn{min-height:44px;padding:0 16px}
-#vclose{position:absolute;top:50px;left:18px;z-index:2;width:52px;height:52px;padding:0;justify-content:center;border:0;cursor:pointer}#vclose svg{width:22px;height:22px}
-#vtip{position:absolute;z-index:1;left:31%;bottom:22px;transform:translateX(-50%);padding:8px 16px;border-radius:99px;background:rgba(18,9,4,.66);font-size:15px;white-space:nowrap;pointer-events:none;transition:opacity .4s}#view.on #vtip{animation:tip 6s forwards}@keyframes tip{0%,30%{opacity:0}40%,85%{opacity:1}100%{opacity:0}}#view.used #vtip{display:none}
+#vclose{position:absolute;top:50px;left:18px;z-index:2;height:52px;padding:0 18px;gap:10px;font-size:17px;justify-content:center;border:0;cursor:pointer}#vclose svg{width:18px;height:18px}#vtip{display:flex;align-items:center;gap:10px}#vtip svg{width:18px;height:26px;flex:none}#vtip svg path{animation:whl 1.5s ease-in-out infinite}@keyframes whl{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}#vtip .tc{display:none}@media(hover:none){#vtip .tc{display:block}#vtip .ms{display:none}}@media(prefers-reduced-motion:reduce){#vtip svg path{animation:none}}
+#vpm{position:absolute;top:116px;left:18px;z-index:2;display:grid;gap:10px}#vpm button{width:52px;height:52px;display:grid;place-items:center;padding:0;border:0;border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;touch-action:manipulation}#vpm button:disabled{opacity:.4;cursor:default}#vpm svg{width:24px;height:24px;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;fill:none}
+#vtip{position:absolute;z-index:1;left:31%;bottom:22px;transform:translateX(-50%);padding:8px 16px;border-radius:99px;background:rgba(18,9,4,.66);font-size:15px;white-space:nowrap;pointer-events:none;transition:opacity .4s}#view.on #vtip{animation:tip 6s forwards}@keyframes tip{0%,30%{opacity:0}40%,85%{opacity:1}100%{opacity:0}}@media(hover:none){#view.used #vtip{display:none}}@media(hover:hover){#view.on #vtip{animation:none;opacity:1}}
 @media(max-width:760px){#view::after{background:linear-gradient(to top,rgba(18,9,4,.96) 200px,rgba(18,9,4,.8) 256px,transparent 320px)}#view.two::after{background:linear-gradient(to top,rgba(18,9,4,.96) 200px,rgba(18,9,4,.8) 256px,transparent 320px)}
  #vtext{inset:auto 0 0;width:auto;height:230px;padding:0 20px 14px;justify-content:flex-end}
  #vtext h2{font-size:25px}#vtext b{font-size:36px}#vtext p{font-size:15px;line-height:1.4;margin-top:2px}#vrow{margin-top:10px;flex-wrap:nowrap}#vrow .btn{padding:0 15px;min-height:46px;font-size:15px}
- #vzoom{margin-bottom:8px}#vtwo{margin:0 0 8px}#vtip{left:50%;bottom:262px;font-size:14px}#view.two #vtip{bottom:262px}}
+ #vzoom{order:9;margin:10px 0 0}#vtwo{order:9;margin:10px 0 0}#view.far #vnote,#view.far #vrow{display:none}#view.far #vtext{height:auto}#view.far #vname{display:inline}#view.far::after{background:linear-gradient(to top,rgba(18,9,4,.96) 110px,rgba(18,9,4,.8) 150px,transparent 200px)}#vtip{left:50%;bottom:262px;font-size:14px}#view.two #vtip{bottom:262px}}
 footer{background:var(--deep);padding:clamp(40px,6vw,72px) max(5vw,16px)}
 footer>div{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;gap:24px 60px;justify-content:space-between;align-items:center}
 footer h2{font-size:clamp(28px,3.4vw,42px)}
@@ -219,7 +220,7 @@ footer p{margin-top:8px}footer a:not(.btn){display:inline-block;padding:10px 0}
 <footer><div><div><h2><span lang="he">רוצים לדבר איתנו?</span><span lang="en">Want to talk to us?</span></h2><p><span lang="he">המשרד פתוח בין 14:00 ל־18:00, ב־11 Oldhill St, London N16 6LH</span><span lang="en">The office is open 14:00 to 18:00, at 11 Oldhill St, London N16 6LH</span></p></div>
 <p><span lang="he">טלפון ווטסאפ: </span><span lang="en">Phone and WhatsApp: </span><span dir="ltr">020 3657 2230</span><br><span lang="he">אימייל: </span><span lang="en">Email: </span><span dir="ltr">info@luachhayom.com</span></p></div></footer>
 
-<div id="view" role="dialog" aria-modal="true" aria-labelledby="vname"><button id="vclose" class="btn" type="button" aria-label="סגירה, close"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 3l16 16M19 3L3 19" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button><div id="vgl"></div><div id="vtip"><span lang="he">גוררים כדי לסובב, צובטים כדי להגדיל</span><span lang="en">Drag to turn, pinch to zoom</span></div>
+<div id="view" role="dialog" aria-modal="true" aria-labelledby="vname"><button id="vclose" class="btn" type="button" aria-label="סגירה, close"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 3l16 16M19 3L3 19" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><span lang="he">יציאה</span><span lang="en">Close</span></button><div id="vgl"></div><div id="vpm"><button id="vin" type="button" aria-label="להגדיל, zoom in"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3v16M3 11h16"/></svg></button><button id="vout" type="button" aria-label="להקטין, zoom out"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 11h16"/></svg></button></div><div id="vtip"><svg class="ms" viewBox="0 0 24 34" aria-hidden="true"><rect x="2" y="2" width="20" height="30" rx="10" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12 8v6" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg><span class="ms"><span lang="he">גלגלת העכבר מגדילה ומקטינה, גוררים כדי לסובב</span><span lang="en">Mouse wheel zooms, drag to turn</span></span><span class="tc"><span lang="he">שתי אצבעות להגדיל ולהקטין, אצבע אחת לסובב</span><span lang="en">Two fingers to zoom, one to turn</span></span></div>
 <div id="vtext"><div id="vtwo"><button class="btn ghost" type="button" data-v="full"><span lang="he">דוגמה לרוחב</span><span lang="en">Sideways</span></button><button class="btn ghost" type="button" data-v="full2"><span lang="he">דוגמה לאורך</span><span lang="en">Upright</span></button></div><div id="vzoom" role="group" aria-label="זום, zoom"><button type="button" data-z="0"><span lang="he">כל הגליון</span><span lang="en">Whole luach</span></button><button type="button" data-z="1"><span lang="he">מקרוב</span><span lang="en">Close up</span></button><button type="button" data-z="2"><span lang="he">רק המודעה</span><span lang="en">Advert only</span></button></div><h2 id="vname"></h2><b id="vprice"></b><p id="vnote"></p><div id="vrow"><a class="btn" data-demo href="#demo"><span lang="he">הזמן עכשיו</span><span lang="en">Book now</span></a><button class="btn ghost" id="vnext" type="button"><span lang="he">הגודל הבא</span><span lang="en">Next size</span></button></div></div></div>
 <div id="toast" role="status"></div>
 <script>{const b=document.getElementById('toast');let h;document.addEventListener('click',e=>{if(!e.target.closest('[data-demo]'))return;e.preventDefault();b.textContent=document.documentElement.lang=='en'?'This is only a sample. You cannot order or sign up here.':'זו רק דוגמה. אי אפשר להזמין או להירשם מכאן.';b.classList.add('on');clearTimeout(h);h=setTimeout(()=>b.classList.remove('on'),3200)})}</script>
@@ -236,23 +237,29 @@ const P={
  line:['שורה בקלאסיפייד','£10.99','עד 15 מילים','שורה-בקלאסיפייד',10,.9],
  color:['שורה צבעונית בקלאסיפייד','£15.99','שורה אחת על רקע צבעוני','שורה-צבעונית-בקלאסיפייד',11,.9],
  dbl:['שורה כפולה בקלאסיפייד','£22.99','עד 30 מילים','שורה-כפולה-בקלאסיפייד',10,1.8],
+ prem:['קלאסיפייד פרימיום','£19.99','שורה במקום מיוחד, בראש הלוח'],
+ simcha:['שמחות','£19.99','שמחה נכנסת בחינם כשיש מקום. כדי להיות בטוחים שהיא תיכנס, משלמים'],
  sq1:['ריבוע קטן','£25.99','רוחב 7.15 ס"מ, גובה 4 ס"מ','ריבוע-קטן',17,4,1],
  sq2:['ריבוע רגיל','£35.99','רוחב 7.15 ס"מ, גובה 5.3 ס"מ','ריבוע-רגיל',17,5.3,1],
  st1:['סטריפ קטן','£25.99','רוחב 15 ס"מ, גובה 1.65 ס"מ','סטריפ-קטן',17,1.65],
  st2:['סטריפ בינוני','£35.99','רוחב 15 ס"מ, גובה 3 ס"מ','סטריפ-בינוני',17,3],
  st3:['סטריפ גבוה','£55.99','רוחב 15 ס"מ, גובה 5 ס"מ','סטריפ-גבוה',17,5],
+ xl:['סטריפ גדול מאוד','£69.99','רוחב 15 ס"מ, גובה 8 ס"מ'],
+ reg:['מודעה רגילה','£59.99','רוחב 7.15 ס"מ, גובה 10 ס"מ'],
+ two:['מודעה כפולה','£114.99','לרוחב. רוחב 15 ס"מ, גובה 10 ס"מ'],
  half:['חצי עמוד','£174.99','רוחב 15 ס"מ, גובה 20 ס"מ. בכפוף למקום פנוי','חצי-עמוד',21.5,20],
  full:['עמוד שלם','£249.99','רוחב 15 ס"מ, גובה 40 ס"מ. בכפוף למקום פנוי','עמוד-שלם',1,40]};
 // English name and note
-const EN={line:['Classified line','Up to 15 words'],color:['Coloured classified line','One line on a coloured background'],dbl:['Double classified line','Up to 30 words'],
+const EN={line:['Classified line','Up to 15 words'],color:['Coloured classified line','One line on a coloured background'],dbl:['Double classified line','Up to 30 words'],prem:['Premium classified','A line in a special place at the top of the luach'],simcha:['Simchas','A simcha goes in free when there is space. To be sure it goes in, you can pay'],xl:['Extra large strip','15 cm wide, 8 cm high'],reg:['Regular advert','7.15 cm wide, 10 cm high'],two:['Double advert','Landscape. 15 cm wide, 10 cm high'],
  sq1:['Small square','7.15 cm wide, 4 cm high'],sq2:['Regular square','7.15 cm wide, 5.3 cm high'],st1:['Small strip','15 cm wide, 1.65 cm high'],st2:['Regular strip','15 cm wide, 3 cm high'],st3:['High strip','15 cm wide, 5 cm high'],
  half:['Half page','15 cm wide, 20 cm high. Subject to space'],full:['Full page','15 cm wide, 40 cm high. Subject to space']};
-const SHORT={line:'Classi&shy;fied',color:'Coloured classi&shy;fied',dbl:'Double classi&shy;fied',sq1:'Small square',sq2:'Regular square',st1:'Small strip',st2:'Regular strip',st3:'High strip',half:'Half page',full:'Full page'};
+const SHORT={xl:'Extra large strip',prem:'Premium classi&shy;fied',simcha:'Simchas',reg:'Regular advert',two:'Double advert',line:'Classi&shy;fied',color:'Coloured classi&shy;fied',dbl:'Double classi&shy;fied',sq1:'Small square',sq2:'Regular square',st1:'Small strip',st2:'Regular strip',st3:'High strip',half:'Half page',full:'Full page'};
 const pic=k=>`<div class="mini" aria-hidden="true"><img class="he" src="shop/${k}.webp" width="873" height="864" loading="lazy" alt=""><img class="en" src="shop/${k}-en.webp" width="873" height="864" loading="lazy" alt=""><p dir="ltr"${/lassi/.test(SHORT[k])?' class="long"':''}>${SHORT[k]}</p></div>`;
 $('#grid').innerHTML=Object.entries(P).map(([k,p])=>`<li><a data-view="${k}" ${R3?'role="button" href="#prices"':'data-demo href="#demo"'}>${pic(k)}<div><h3>${L(p[0],EN[k][0])}</h3><b>${p[1]}</b>${L(p[2],EN[k][1])}${R3?`<br><span class="see">${L('לראות ב־3D','See it in 3D')}</span>`:''}</div></a></li>`).join('');
 
 // Adverts that stand off the paper. box = x,y,w,h on a 583 x 1654 sheet; turn = printed sideways
 const ADS={
+ prem:{s:0,box:[0,161.8,578,25.4]},simcha:{s:0,box:[5.8,317.6,571.4,24]},
  dbl:{s:0,box:[6.4,739.6,571.2,47.8]},sq1:{s:0,back:1,box:[9.7,288.6,278.4,172.5]},
  line:{s:0,box:[7,711,569,27]},color:{s:0,box:[6,681.6,571,28.8]},st1:{s:0,box:[12,824,560,66]},st2:{s:0,box:[11,446,561,111]},half:{s:0,box:[29,896,526,744]},
  sq2:{s:1,box:[11,791.5,278,193]},st3:{s:1,box:[12,989,559,187]},full:{s:1,back:1,turn:1,box:[12,14,557,1585]}};
@@ -343,30 +350,14 @@ let mx=0,my=0,sx_=0,sy_=0;addEventListener('pointermove',e=>{if(e.pointerType=='
 const M0=4;
 
 
-// a thick colour magazine full of adverts, three turns only. Every advert in it is made up. Hebrew order: the leaf turns from left to right
-const LEAF=[[11,12],[25,26],[43,44]],PW=1,PH=1.4;let mag=null;
-const page=no=>{const c=document.createElement('canvas');c.width=768;c.height=1075;const g=c.getContext('2d'),W=768,F='Rubik,Arial,sans-serif';g.direction='rtl';g.textAlign='center';g.textBaseline='middle';
- const box=(x,y,w,h,r=0)=>{g.beginPath();g.roundRect(x,y,w,h,r)},say=(t,x,y,s,col,wt=800,max)=>{g.fillStyle=col;g.font=`${wt} ${s}px ${F}`;g.fillText(t,x,y,max)},
-  burst=(x,y,r,col,a,b,tc='#fff')=>{g.save();g.translate(x,y);g.rotate(-.15);g.beginPath();for(let i=0;i<32;i++){const q=i%2?r*.86:r,t=i*Math.PI/16;g.lineTo(Math.cos(t)*q,Math.sin(t)*q)}g.closePath();g.fillStyle=col;g.fill();say(a,0,-r*.12,r*.62,tc,800,r*1.6);say(b,0,r*.42,r*.25,tc,500,r*1.5);g.restore()},
-  photo=(x,y,w,h)=>{const m=hq[0],k=m.width/2880;if(m.ok){g.save();box(x,y,w,h);g.clip();const sw=1000*k,sh=sw*h/w;g.drawImage(m,500*k,250*k,sw,Math.min(sh,860*k),x,y,w,h*Math.min(1,860*k/sh));g.restore()}},
-  shade=(x,y,w,h,a,b)=>{const q=g.createLinearGradient(x,y,x+w*.4,y+h);q.addColorStop(0,a);q.addColorStop(1,b);g.fillStyle=q;g.fillRect(x,y,w,h)};
- // small made-up shapes for the adverts
- const icon={sofa(x,y,s,q){g.fillStyle=q;box(x-s,y-s*.55,s*2,s*.8,s*.2);g.fill();box(x-s*1.2,y-s*.2,s*.42,s*.75,s*.16);g.fill();box(x+s*.78,y-s*.2,s*.42,s*.75,s*.16);g.fill();g.fillStyle='rgba(0,0,0,.18)';box(x-s*.76,y+.02*s,s*.74,s*.34,s*.08);g.fill();box(x+s*.02,y+.02*s,s*.74,s*.34,s*.08);g.fill()},
-  car(x,y,s,q){g.fillStyle=q;box(x-s*1.2,y-s*.1,s*2.4,s*.5,s*.16);g.fill();box(x-s*.7,y-s*.52,s*1.35,s*.6,s*.24);g.fill();g.fillStyle='rgba(255,255,255,.75)';box(x-s*.56,y-s*.4,s*.5,s*.3,s*.08);g.fill();box(x+s*.04,y-s*.4,s*.46,s*.3,s*.08);g.fill();for(const d of[-.66,.66]){g.fillStyle='#16181c';g.beginPath();g.arc(x+d*s,y+s*.42,s*.25,0,7);g.fill();g.fillStyle='#aab1ba';g.beginPath();g.arc(x+d*s,y+s*.42,s*.11,0,7);g.fill()}},
-  lamp(x,y,s,q){g.fillStyle=q;g.beginPath();g.arc(x,y-s*.2,s*.55,0,7);g.fill();g.fillStyle='#6b7280';box(x-s*.24,y+s*.3,s*.48,s*.36,s*.08);g.fill()},
-  bag(x,y,s,q){g.strokeStyle=q;g.lineWidth=s*.11;g.beginPath();g.arc(x,y-s*.4,s*.32,Math.PI,0);g.stroke();g.fillStyle=q;box(x-s*.65,y-s*.4,s*1.3,s*1.1,s*.1);g.fill()},
-  house(x,y,s,q){g.fillStyle=q;g.beginPath();g.moveTo(x-s,y);g.lineTo(x,y-s*.8);g.lineTo(x+s,y);g.fill();box(x-s*.74,y-s*.05,s*1.48,s*.85);g.fill();g.fillStyle='rgba(255,255,255,.8)';box(x-s*.16,y+s*.25,s*.32,s*.55);g.fill();box(x-s*.56,y+s*.14,s*.28,s*.28);g.fill();box(x+s*.28,y+s*.14,s*.28,s*.28);g.fill()}};
- const A=[['ספות ופינות אוכל','עד הבית, בהתאמה אישית','sofa','#7a1f3d','#c23b5e','#ffd9a0'],['נעליים לכל המשפחה','הקולקציה החדשה הגיעה','bag','#0f5f6b','#1c9a9c','#ffe08a'],['טיפול לרכב','בלי תור ובלי המתנה','car','#1d2a52','#3f61b8','#ff8b5c'],['תאורה לבית','מאות דגמים במקום אחד','lamp','#40305e','#7a55a8','#ffd34d'],['דירות חדשות','פרטים במשרד המכירות','house','#205a3a','#48a06a','#fff0c2'],['הכול לתינוק','מתנה בכל קנייה','bag','#b0472a','#ec8a4c','#fff']];
- const ad=(i,x,y,w,h)=>{const[a,b,k,c1,c2,c3]=A[i%6];shade(x,y,w,h,c1,c2);const wide=w>h*1.25,s=Math.min(w,h);if(wide){const q=Math.min(h,w*.5);icon[k](x+w*.2,y+h*.56,q*.22,c3);say(a,x+w*.65,y+h*.5-q*.12,q*.2,'#fff',800,w*.58);say(b,x+w*.65,y+h*.5+q*.14,q*.105,'#fff',500,w*.58)}else{icon[k](x+w*.5,y+h*.36,s*.24,c3);say(a,x+w/2,y+h*.68,s*.13,'#fff',800,w*.9);say(b,x+w/2,y+h*.83,s*.07,'#fff',500,w*.88)}};
- const mine=(x,y,w,h)=>{g.fillStyle='#ffe93b';g.fillRect(x,y,w,h);g.strokeStyle='#0b2b45';g.lineWidth=5;g.strokeRect(x+4,y+4,w-8,h-8);say('המודעה',x+w/2,y+h*.35,h*.27,'#0b2b45');say('שלכם',x+w/2,y+h*.67,h*.27,'#0b2b45')};
- g.fillStyle='#fff';g.fillRect(0,0,W,1075);const gap=10,M=24;
- if(no==25||no==44){const o=no==44?3:0,cw=(W-2*M-2*gap)/3,top=84;ad(o+2,M,top,W-2*M,300);burst(M+62,top+62,66,'#d91f2b','50%','הנחה');
-  for(let r=0;r<3;r++)for(let k=0;k<3;k++){const x=M+k*(cw+gap),y=top+310+r*214;r==1&&k==1?mine(x,y,cw,204):ad(o+r*3+k+(r>1),x,y,cw,204)}}
- else if(no==2||no==26){photo(0,84,W,640);shade(0,724,W,351,'#4a2412','#8a4a22');say('בית קפה חדש',W/2,810,84,'#fff');say('קפה טרי, מאפים חמים ואווירה טובה',W/2,890,36,'#ffe3bd',500);burst(140,650,104,'#d91f2b','1+1','כל הבוקר');say('פתוח מהבוקר עד הערב',W/2,980,34,'#ffd34d')}
- else if(no==12||no==45){ad(no,M,84,W-2*M,470);ad(no+2,M,564,(W-2*M-gap)/2,480);ad(no+3,M+(W-2*M+gap)/2,564,(W-2*M-gap)/2,480);burst(M+82,166,78,'#e8b400','חדש','עכשיו','#1d1a16')}
- else{ad(no,M,84,W-2*M,620);burst(M+100,186,94,'#d91f2b','30%','הנחה');ad(no+1,M,714,W-2*M,160);ad(no+4,M,884,W-2*M,160)}
- g.fillStyle='#fff';g.fillRect(0,0,W,76);const left=no%2;g.textAlign=left?'left':'right';say(no,left?28:W-28,42,58,'#111');g.textAlign='center';say('מודעות',W/2,42,24,'#777',500);
- const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=R.capabilities.getMaxAnisotropy();return t};
+// a thick colour magazine full of adverts, three turns only. The adverts are real ones, without the name of the paper. Hebrew order: the leaf turns from left to right
+const LEAF=[[11,12],[25,26],[43,44]],PW=1,PH=1.4,MAG={},MINE={"25": [302, 482, 275, 379], "44": [317, 480, 285, 367]};let mag=null;
+const magLoad=()=>{for(const no of[25,12,11,26,43,44,2,45])MAG[no]??=get(`mag/${no}.webp`)};
+const page=no=>{magLoad();const c=document.createElement('canvas');c.width=900;c.height=1260;const g=c.getContext('2d'),t=new T.CanvasTexture(c),say=(q,x,y,s,col,wt=800)=>{g.fillStyle=col;g.font=`${wt} ${s}px Rubik,Arial,sans-serif`;g.fillText(q,x,y)},im=MAG[no];
+ const paint=()=>{g.direction='rtl';g.textBaseline='middle';g.fillStyle='#fff';g.fillRect(0,0,900,1260);if(im.naturalWidth)g.drawImage(im,0,0,900,1260);
+  const q=MINE[no];if(q){const[x,y,w,h]=q;g.textAlign='center';g.fillStyle='#ffe93b';g.fillRect(x,y,w,h);g.strokeStyle='#0b2b45';g.lineWidth=6;g.strokeRect(x+5,y+5,w-10,h-10);say('המודעה',x+w/2,y+h*.4,62,'#0b2b45');say('שלכם',x+w/2,y+h*.6,62,'#0b2b45')}
+  const left=no%2;g.textAlign=left?'left':'right';say(no,left?28:872,46,62,'#111');g.textAlign='center';say('מודעות',450,46,26,'#777',500);t.needsUpdate=true};
+ paint();if(!im.naturalWidth)im.addEventListener('load',paint);t.colorSpace=T.SRGBColorSpace;t.anisotropy=R.capabilities.getMaxAnisotropy();return t};
 const magazine=()=>{const o=new T.Group(),mt=(no,b)=>new T.MeshStandardMaterial({map:page(no),roughness:.62,side:b?T.BackSide:T.FrontSide}),base=new T.PlaneGeometry(PW,PH,22,1),uu=base.attributes.uv;
  const leaf=(f,b)=>{const g=base.clone(),h=base.clone(),v=h.attributes.uv;for(let i=0;i<v.count;i++)v.setX(i,1-v.getX(i));const l={g:[g,h]};[[g,f,0],[h,b,1]].forEach(([q,no,s])=>{if(!no)return;const m=new T.Mesh(q,mt(no,s));m.castShadow=m.receiveShadow=true;m.frustumCulled=false;o.add(m)});return l};
  const edge=new T.MeshStandardMaterial({color:'#cfc8b8',roughness:1}),lines=(()=>{const c=document.createElement('canvas');c.width=4;c.height=64;const g=c.getContext('2d');for(let i=0;i<64;i++){g.fillStyle=i%4<1?'#8f8778':i%4<2?'#c4bcab':'#e4decf';g.fillRect(0,i,4,1)}const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return new T.MeshStandardMaterial({map:t,roughness:1})})();
@@ -426,45 +417,50 @@ const draw=(s,time)=>{const real=s<1?s:s<3?1+.2*(s-1):s<4?1.4+.6*(s-3):s-2;let t
  caps.forEach((c,j)=>{const o=clamp(1-(Math.abs(s-j)-.28)/.14);c.style.opacity=o;c.style.visibility=o>.01?'visible':'hidden';const y=calm||j==0&&s<0?0:(j-s)*vh*(phone?.26:.55);c.style.transform=phone?`translateY(${y}px)`:`translateY(calc(-50% + ${y}px))`});
  const hv=s<.22||(idle&&s<N-1.3),hs=s>=.22;hint.classList.toggle('small',hs);hint.style.opacity=hv?1:0;hint.style.visibility=hv?'visible':'hidden';$('#bar').style.transform=`scaleX(${s/(N-1)})`;
 };
-{const js=(u,cb)=>{const e=document.createElement('script');e.src=u;e.onload=cb;document.head.append(e)},go=()=>js('pix1.js',()=>js('pix2.js',()=>js('pix3.js')));hq[0].ok?go():(hq[0].addEventListener('load',go),hq[0].addEventListener('error',go))}
+{const js=(u,cb)=>{const e=document.createElement('script');e.src=u;e.onload=cb;document.head.append(e)},go=()=>js('pix1.js',()=>{magLoad();js('pix2.js',()=>js('pix3.js'))});hq[0].ok?go():(hq[0].addEventListener('load',go),hq[0].addEventListener('error',go))}
 
 // ---- a size, seen on the real luach: the sheet comes in, turns to the right side, and the advert rises out of it
 const view=$('#view'),vgl=$('#vgl'),KEYS=Object.keys(P);vk='';let vz=1,zz=1,panx=0,pany=0,vp=0,vlast=0,vy=0,vx=0,ry=0,rx=0,vfoc=null;
-// the second full page example is only loaded when somebody asks for a full page
-const second=()=>{if(ADS.full2)return;ADS.full2={s:2,back:1,box:[10.3,12.8,561.2,1629.5]};SH[2]=sheet(IMG.aFront,19);SH[2].tilt.visible=false;raise('full2');const e=document.createElement('script');e.src='pix4.js';document.head.append(e)};
-const vsize=()=>{const w=vgl.clientWidth,h=vgl.clientHeight;if(!w||!h)return;R.setPixelRatio(Math.min(innerWidth<=760?3:2,Math.max(1.5,devicePixelRatio||1)));R.setSize(w,h,false);const ph=innerWidth<=760,bw=ph?w:w*.62,bh=ph?h-256:h;cam.aspect=bw/bh;cam.setViewOffset(bw,bh,0,0,w,h)};
+// these examples sit on their own sheets, and are only loaded when somebody asks for them
+const LATE={full2:[2,'pix4.js',()=>sheet(IMG.aFront,19),{back:1,box:[10.3,12.8,561.2,1629.5]}],reg:[3,'pix5.js',()=>sheet(23,24),{box:[10.9,791.7,278.7,390.4]}],two:[3,'pix5.js',()=>sheet(23,24),{box:[11.4,1187.6,560.7,407]}],xl:[4,'pix6.js',()=>sheet(27,IMG.aBack),{box:[11.8, 302.8, 558.5, 162.7]}]},asked={};
+const late=k=>{const q=LATE[k];if(!q||ADS[k])return;if(!SH[q[0]]){SH[q[0]]=q[2]();SH[q[0]].tilt.visible=false}ADS[k]={s:q[0],...q[3]};raise(k);if(!asked[q[1]]){asked[q[1]]=1;const e=document.createElement('script');e.src=q[1];document.head.append(e)}};
+const vsize=()=>{const w=vgl.clientWidth,h=vgl.clientHeight;if(!w||!h)return;R.setPixelRatio(Math.min(innerWidth<=760?3:2,Math.max(1.5,devicePixelRatio||1)));R.setSize(w,h,false);vfit()};
+// on a phone the whole luach gets more of the screen: the text under it folds down to one line
+const vfit=()=>{const w=vgl.clientWidth,h=vgl.clientHeight,ph=innerWidth<=760,bw=ph?w:w*.62,bh=ph?h-mix(150,256,clamp(zz/.7)):h;cam.aspect=bw/bh;cam.setViewOffset(bw,bh,0,0,w,h)};
 const vready=()=>{const a=ADS[vk];return a&&SH[a.s].tex.every(t=>t.image)&&a.tex.every(t=>t.image)};
-const drawV=(time,p)=>{const a=ADS[vk],o=SH[a.s],as=cam.aspect,fitV=(w,h,q)=>Math.max(h/(2*tan*q),w/(2*tan*as*q)),e1=ease(p/.42),ez=ease((p-.34)/.52),l=ease((p-.5)/.5),big=a.h>3,z=zz*ez,e2=Math.min(1,z),e3=clamp(z-1),e4=Math.max(0,z-2);
+const drawV=(time,p)=>{vfit();const a=ADS[vk],o=SH[a.s],as=cam.aspect,fitV=(w,h,q)=>Math.max(h/(2*tan*q),w/(2*tan*as*q)),e1=ease(p/.42),ez=ease((p-.34)/.52),l=ease((p-.5)/.5),big=a.h>3,whole=a.turn||a.h>H*.8,z=zz*ez,e2=Math.min(1,z),e3=clamp(z-1),e4=Math.max(0,z-2);
  SH.forEach(q=>q.tilt.visible=q===o);if(mag)mag.visible=false;for(const k in ADS)ADS[k].g.visible=k==vk&&l>.001;
  const lone=a.turn?fitV(a.h*1.1,a.w*1.2,.96):fitV(a.w*(big?1.25:1.2),a.h*(big?1.06:1.3),.96);
- let d=mix(fitV(W*1.25,H,.86),a.turn?fitV(a.h*1.04,a.w*1.3,.93):big?fitV(W*1.2,H,.93):fitV(Math.max(a.w*1.27,1.05),Math.max(a.h*1.4,1.2),.96),e2);d=mix(d,Math.min(d,lone),e3)/(1+e4*1.2);
+ let d=mix(fitV(W*1.25,H,.86),a.turn?fitV(a.h*1.04,a.w*1.3,.93):whole?fitV(W*1.2,H,.93):big?fitV(a.w*1.27,a.h*1.12,.95):fitV(Math.max(a.w*1.27,1.05),Math.max(a.h*1.4,1.2),.96),e2);d=mix(d,Math.min(d,lone),e3)/(1+e4*1.2);
  const lx=(a.turn?a.h:a.w)*.5*Math.min(1,e4),ly=(a.turn?a.w:a.h)*.5*Math.min(1,e4);panx=clamp(panx,-lx,lx);pany=clamp(pany,-ly,ly);
  const cx=(a.box[0]+a.box[2]/2)*U-W/2,cy=a.g.position.y,sway=calm?0:1;
  o.tilt.rotation.set(-.16*(1-.6*e3)+rx+sway*.03*Math.sin(time*.6),(big?.20:.26)*(1-.6*e3)+ry+sway*.07*Math.sin(time*.5)-(1-e1)*2.4,(1-e1)*.25);
- const flat=a.turn||big?0:e2,off=V(cx*flat,cy*flat,(big?.36:.55)*l).applyEuler(o.tilt.rotation);
+ const flat=whole?0:e2,off=V(cx*flat,cy*flat,(big?.36:.55)*l).applyEuler(o.tilt.rotation);
  o.tilt.position.set(-off.x+panx,-off.y+pany-(1-e1)*2.4*tan*d,-d-off.z);
  o.roll.rotation.z=a.turn?-Math.PI/2*e2:0;o.flip.rotation.y=a.back?Math.PI:0;o.bend(.16*(1-e2)+.05,time*.5*sway,.35*(1-e1));const tone=p<1&&z<1&&zz>=1?1:mix(.62,1,clamp(z*1.2));o.m.forEach(m=>{m.material.opacity=1-e3;m.material.color.setScalar(tone);m.castShadow=false});o.m[0].castShadow=e3<.5;o.m.forEach(m=>m.visible=e3<.99);a.g.gap.visible=e3<.35;
  a.g.up.position.z=.03+(big?.34:.5)*l;a.g.up.rotation.x=a.turn||big?0:-.10*l;a.g.up.scale.setScalar(1+(big?.02:.07)*l);
  a.pieces.forEach((q,i)=>{q.position.z=.028+q.n*l+q.z*(a.h<.3?.75:1.1)*l*(1+sway*.1*Math.sin(time*1.1+i*1.7))});
  const c=V(0,0,-d);key.target.position.copy(c);key.position.copy(c).add(V(-4.2,5,7));R.clear();R.render(S,cam)};
-const zoomTo=z=>{vz=clamp(z,0,3.2);if(vz<=2)panx=pany=0;const n=vz<.5?0:vz<1.5?1:2;view.querySelectorAll('[data-z]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.z===n))};
-const vshow=k=>{if(k=='full2'||k=='full')second();vk=k;vp=0;vx=vy=rx=ry=panx=pany=0;zoomTo(1);zz=1;const b=k=='full2'?'full':k;view.classList.toggle('two',b=='full');view.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==k));
+const zoomTo=z=>{vz=clamp(z,0,4);view.classList.toggle('far',vz<.5);$('#vin').disabled=vz>3.95;$('#vout').disabled=vz<.05;if(vz<=2)panx=pany=0;const n=vz<.5?0:vz<1.5?1:2;view.querySelectorAll('[data-z]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.z===n))};
+const vshow=k=>{late(k);if(k=='full')late('full2');vk=k;vp=0;vx=vy=rx=ry=panx=pany=0;zoomTo(1);zz=1;const b=k=='full2'?'full':k;view.classList.toggle('two',b=='full');view.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==k));
  $('#vname').innerHTML=L(P[b][0],EN[b][0]);$('#vprice').textContent=P[b][1];$('#vnote').innerHTML=L(P[b][2],EN[b][1]);vsize()};
 const vopen=k=>{vfoc=document.activeElement;view.classList.add('on');document.documentElement.style.overflow='hidden';vgl.append(R.domElement);vshow(k);try{history.pushState({view:1},'')}catch(e){}$('#vclose').focus({preventScroll:true})};
 const vhide=()=>{if(!vk)return;vk='';view.classList.remove('on');document.documentElement.style.overflow='';$('#shade').before(R.domElement);SH.forEach(o=>{o.tilt.visible=false;o.roll.rotation.z=0;o.m.forEach((m,i)=>{m.visible=true;m.castShadow=!i;m.material.color.setScalar(1)})});for(const k in ADS)ADS[k].g.visible=false;size();vfoc?.focus?.({preventScroll:true})};
 const vclose=()=>{if(history.state?.view)history.back();else vhide()};
 addEventListener('popstate',vhide);$('#vclose').onclick=vclose;addEventListener('keydown',e=>{if(vk&&e.key=='Escape')vclose()});
+const STOP=[0,1,2,2.7,3.4,4];$('#vin').onclick=()=>{vp=Math.max(vp,.999);zoomTo(STOP.find(q=>q>vz+.05)??4)};$('#vout').onclick=()=>{vp=Math.max(vp,.999);zoomTo([...STOP].reverse().find(q=>q<vz-.05)??0)};
 $('#vnext').onclick=()=>{const i=KEYS.indexOf(vk=='full2'?'full':vk);vshow(KEYS[(i+1)%KEYS.length])};
 view.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>vshow(b.dataset.v));
 $('#grid').addEventListener('click',e=>{const a=e.target.closest('[data-view]');if(a){e.preventDefault();e.stopPropagation();vopen(a.dataset.view)}});
 view.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{vp=Math.max(vp,.999);vx=vy=0;zoomTo(+b.dataset.z)});
 // one finger turns (or moves the advert once it is enlarged), two fingers or the wheel zoom, a double tap jumps
 {const pt=new Map();let gap0=0,z0=1,tap=0,mv=0;const span=()=>{const[a,b]=[...pt.values()];return Math.hypot(a.x-b.x,a.y-b.y)||1};
- vgl.onpointerdown=e=>{pt.set(e.pointerId,{x:e.clientX,y:e.clientY});try{vgl.setPointerCapture(e.pointerId)}catch(x){}view.classList.add('used');mv=0;if(pt.size==2){gap0=span();z0=vz}};
- vgl.onpointermove=e=>{const q=pt.get(e.pointerId);if(!q)return;const dx=e.clientX-q.x,dy=e.clientY-q.y;q.x=e.clientX;q.y=e.clientY;mv+=Math.abs(dx)+Math.abs(dy);
-  if(pt.size==2){vp=Math.max(vp,.999);zoomTo(z0+Math.log2(span()/gap0)*1.1)}else if(pt.size==1){if(vz>2.05){const u=2*tan*key.target.position.length()/(vgl.clientHeight*.7);panx+=dx*u;pany-=dy*u}else{vy=clamp(vy+dx*.006,-1.15,1);vx=clamp(vx+dy*.004,-.6,.7)}}};
- vgl.onpointerup=vgl.onpointercancel=e=>{const one=pt.size==1;pt.delete(e.pointerId);if(e.type=='pointerup'&&one&&mv<8){const n=performance.now();if(n-tap<320){vp=Math.max(vp,.999);zoomTo(vz<.5?1:vz<1.5?2:vz<2.4?3:0);tap=0}else tap=n}};
- vgl.addEventListener('wheel',e=>{e.preventDefault();vp=Math.max(vp,.999);view.classList.add('used');zoomTo(vz-clamp(e.deltaY*(e.ctrlKey?.012:.0022),-.35,.35))},{passive:false})}
+ view.onpointerdown=e=>{if(e.target.closest('button,a'))return;pt.set(e.pointerId,{x:e.clientX,y:e.clientY});try{view.setPointerCapture(e.pointerId)}catch(x){}view.classList.add('used');mv=0;if(pt.size==2){gap0=span();z0=vz}};
+ view.onpointermove=e=>{const q=pt.get(e.pointerId);if(!q)return;const dx=e.clientX-q.x,dy=e.clientY-q.y;q.x=e.clientX;q.y=e.clientY;mv+=Math.abs(dx)+Math.abs(dy);
+  if(pt.size==2){vp=Math.max(vp,.999);zoomTo(z0+Math.log2(span()/gap0)*1.5)}else if(pt.size==1){if(vz>2.05){const u=2*tan*key.target.position.length()/(vgl.clientHeight*.7);panx+=dx*u;pany-=dy*u}else{vy=clamp(vy+dx*.006,-1.15,1);vx=clamp(vx+dy*.004,-.6,.7)}}};
+ view.onpointerup=view.onpointercancel=e=>{const one=pt.size==1;pt.delete(e.pointerId);if(e.type=='pointerup'&&one&&mv<8){const n=performance.now();if(n-tap<320){vp=Math.max(vp,.999);zoomTo(vz<.5?1:vz<1.5?2:vz<2.4?3:0);tap=0}else tap=n}};
+ view.addEventListener('wheel',e=>{e.preventDefault();vp=Math.max(vp,.999);view.classList.add('used');zoomTo(vz-clamp(e.deltaY*(e.ctrlKey?.016:.0035),-.45,.45))},{passive:false})}
+addEventListener('wheel',e=>{if(vk)e.preventDefault()},{passive:false}); // while an advert is open the wheel only zooms the advert, never the site
 new ResizeObserver(()=>{if(vk)vsize()}).observe(vgl);
 window.__view=(k,p,z=1)=>{if(!vk)vopen(k);else if(vk!=k)vshow(k);zoomTo(z);zz=z;window.__vhold=true;drawV(6,p)};
 const story=$('#story'),goal=()=>{const r=story.getBoundingClientRect();return clamp(-r.top/(r.height-stage.clientHeight))*(N-1)};
