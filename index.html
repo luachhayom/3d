@@ -11,6 +11,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--blue:#094c80;--deep:#063a63;--sun:#ffe93b;--ink:#0b2b45;--night:#150c07}
@@ -32,6 +33,7 @@ html[lang=he] span[lang=en],html[lang=en] span[lang=he]{display:none!important}
 
 <style>
 #story{height:1600vh;position:relative}
+#toast{position:fixed;z-index:30;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,30px);width:max-content;max-width:calc(100vw - 32px);padding:16px 22px;border-radius:14px;background:var(--sun);color:var(--ink);font-weight:800;font-size:18px;line-height:1.35;text-align:center;box-shadow:0 10px 34px rgba(0,0,0,.45);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}#toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--night)}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #shade{position:absolute;inset:0;background:linear-gradient(to left,rgba(18,9,4,.88) 0,rgba(18,9,4,.76) 34%,rgba(18,9,4,0) 62%),linear-gradient(rgba(18,9,4,.5),transparent 20%)}
@@ -53,7 +55,8 @@ html[lang=he] span[lang=en],html[lang=en] span[lang=he]{display:none!important}
 #hot{position:absolute;z-index:2;left:4vw;width:50vw;top:14%;bottom:12%;display:none}
 #bar{position:absolute;z-index:3;bottom:0;right:0;height:4px;width:100%;background:var(--sun);transform:scaleX(0);transform-origin:right}
 @media(max-width:760px){
- #shade{background:linear-gradient(rgba(18,9,4,.86),rgba(18,9,4,.6) 76px,transparent 124px,transparent 48%,var(--night) 66%)}
+ #shade{background:linear-gradient(rgba(18,9,4,.86),rgba(18,9,4,.6) 76px,transparent 124px,transparent 46%,rgba(18,9,4,.56) 66%,rgba(18,9,4,.62))}
+ #stage canvas:not(#film){-webkit-mask-image:linear-gradient(#000 57%,transparent 66%);mask-image:linear-gradient(#000 57%,transparent 66%)}
  #top .btn{padding:0 12px;font-size:15px}#logo{width:112px;height:56px}
  .cap{left:0;right:0;width:auto;top:auto;bottom:0;transform:none;height:35%;padding:8px 20px 30px}
  #hot{left:0;width:100%;top:12%;bottom:36%}
@@ -61,6 +64,7 @@ html[lang=he] span[lang=en],html[lang=en] span[lang=he]{display:none!important}
  .cap .price{font-size:42px;margin-top:4px}.cap .btn{margin-top:12px}
  #hint{bottom:8px}
 }
+@media(max-width:760px) and (max-height:680px){.cap{padding:4px 20px 10px}.cap h1{font-size:28px}.cap h2{font-size:24px}.cap .price{font-size:32px}.cap p{font-size:15px;line-height:1.4;margin-top:5px}.cap .btn{margin-top:8px;min-height:44px}}
 .flat #story{height:auto}.flat #stage{position:static;height:auto;padding:90px 20px 30px}
 .flat .cap{position:static;transform:none;opacity:1;visibility:visible;width:auto;height:auto;margin-bottom:36px;padding:0}
 .flat #hot,.flat #hint,.flat #bar,.flat canvas,.flat #shade{display:none}
@@ -150,7 +154,7 @@ footer p{margin-top:8px}footer a:not(.btn){display:inline-block;padding:10px 0}
 </style>
 <section id="mail" aria-label="האימייל היומי"><div><div><h2><span lang="he">כל הבוקר במייל אחד</span><span lang="en">Your whole morning in one email</span></h2><p><span lang="he">אלפי אנשים פותחים כל בוקר את האימייל של לוח היום. הכול במקום אחד, ובחינם.</span><span lang="en">Thousands of people open the Luach Hayom email every morning. Everything in one place, and it is free.</span></p>
 <ul><li><span lang="he">חדשות מהעולם, מהקהילה ובאנגלית, כל יום</span><span lang="en">World, local and English news, every day</span></li><li><span lang="he">כל מגזיני הקהילות מרחבי אירופה, מתעדכן כל יום</span><span lang="en">Every community magazine from across Europe, updated daily</span></li><li><span lang="he">AI Monday: סיפורי ה־AI המעניינים של השבוע, בכל יום שני</span><span lang="en">AI Monday: the week's most interesting AI stories, every Monday</span></li><li><span lang="he">תמונות מאירועים בקהילה</span><span lang="en">Photos from local events</span></li><li><span lang="he">הגליון היומי המלא, עם המודעות והקלאסיפייד</span><span lang="en">The full daily luach, with adverts and classifieds</span></li></ul>
-<a class="btn" href="https://lp.smoove.io/iwf9?CS=website" target="_blank" rel="noopener"><span lang="he">הרשמה לאימייל היומי</span><span lang="en">Sign up to the daily email</span></a><small><span lang="he">או שולחים את כתובת המייל בטקסט ל־</span><span lang="en">Or text your email address to </span><span dir="ltr">07931 971 111</span></small></div>
+<a class="btn" data-demo href="#demo"><span lang="he">הרשמה לאימייל היומי</span><span lang="en">Sign up to the daily email</span></a><small><span lang="he">או שולחים את כתובת המייל בטקסט ל־</span><span lang="en">Or text your email address to </span><span dir="ltr">07931 971 111</span></small></div>
 <div id="scene"><div id="world"><div id="fold" aria-hidden="true"><div><i><i><i></i></i></i></div><div><i><i><i></i></i></i></div></div><div id="neck"></div><div id="foot"></div><div id="pc"><video id="vid" src="mail/screen.mp4" poster="mail/screen.webp" muted loop playsinline preload="none" aria-label="האימייל היומי נגלל על מסך"></video></div>
 
 <img class="pic" src="mail/logo.webp" width="812" height="340" alt="לוח האימעל" loading="lazy" data-g="-1" data-at="-1,2,42,130">
@@ -183,8 +187,10 @@ footer p{margin-top:8px}footer a:not(.btn){display:inline-block;padding:10px 0}
 <img class="pic" src="mail/photo12.webp" width="312" height="252" alt="" loading="lazy" data-g="3"></div></div></div></section>
 </main>
 <footer><div><div><h2><span lang="he">רוצים לדבר איתנו?</span><span lang="en">Want to talk to us?</span></h2><p><span lang="he">המשרד פתוח בין 14:00 ל־18:00, ב־11 Oldhill St, London N16 6LH</span><span lang="en">The office is open 14:00 to 18:00, at 11 Oldhill St, London N16 6LH</span></p></div>
-<p><span lang="he">טלפון ווטסאפ: </span><span lang="en">Phone and WhatsApp: </span><a href="tel:+442036572230" dir="ltr">020 3657 2230</a><br><span lang="he">אימייל: </span><span lang="en">Email: </span><a href="mailto:info@luachhayom.com" dir="ltr">info@luachhayom.com</a></p></div></footer>
+<p><span lang="he">טלפון ווטסאפ: </span><span lang="en">Phone and WhatsApp: </span><span dir="ltr">020 3657 2230</span><br><span lang="he">אימייל: </span><span lang="en">Email: </span><span dir="ltr">info@luachhayom.com</span></p></div></footer>
 
+<div id="toast" role="status"></div>
+<script>{const b=document.getElementById('toast');let h;document.addEventListener('click',e=>{if(!e.target.closest('[data-demo]'))return;e.preventDefault();b.textContent=document.documentElement.lang=='en'?'This is only a sample. You cannot order or sign up here.':'זו רק דוגמה. אי אפשר להזמין או להירשם מכאן.';b.classList.add('on');clearTimeout(h);h=setTimeout(()=>b.classList.remove('on'),3200)})}</script>
 <script src="images.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
@@ -193,7 +199,6 @@ const $=s=>document.querySelector(s),stage=$('#stage');
 $('#logo').src=IMG.logo;
 // every text is written in both languages; CSS shows the one that matches <html lang>
 const L=(he,en)=>`<span lang="he">${he}</span><span lang="en">${en}</span>`;
-const shop=encodeURIComponent('פרסם-אצלינו-1')+'/',site=()=>'https://www.luachhayom.com/'+(document.documentElement.lang=='en'?'t-en/':'');
 // name, price, note, link slug, box on the mini sheet: top cm, height cm, half width?
 const P={
  line:['שורה בקלאסיפייד','£10.99','עד 15 מילים','שורה-בקלאסיפייד',10,.9],
@@ -210,10 +215,9 @@ const P={
 const EN={line:['Classified line','Up to 15 words'],color:['Coloured classified line','One line on a coloured background'],dbl:['Double classified line','Up to 30 words'],
  sq1:['Small square','7.15 cm wide, 4 cm high'],sq2:['Regular square','7.15 cm wide, 5.3 cm high'],st1:['Small strip','15 cm wide, 1.65 cm high'],st2:['Regular strip','15 cm wide, 3 cm high'],st3:['High strip','15 cm wide, 5 cm high'],
  half:['Half page','15 cm wide, 20 cm high. Subject to space'],full:['Full page','15 cm wide, 40 cm high. Subject to space']};
-const url=p=>site()+shop+encodeURIComponent(p[3]);
 const SHORT={line:'Classi&shy;fied',color:'Coloured classi&shy;fied',dbl:'Double classi&shy;fied',sq1:'Small square',sq2:'Regular square',st1:'Small strip',st2:'Regular strip',st3:'High strip',half:'Half page',full:'Full page'};
 const pic=k=>`<div class="mini" aria-hidden="true"><img class="he" src="shop/${k}.webp" width="873" height="864" loading="lazy" alt=""><img class="en" src="shop/${k}-en.webp" width="873" height="864" loading="lazy" alt=""><p dir="ltr"${/lassi/.test(SHORT[k])?' class="long"':''}>${SHORT[k]}</p></div>`;
-$('#grid').innerHTML=Object.entries(P).map(([k,p])=>`<li><a data-k="${k}" href="${url(p)}" target="_blank" rel="noopener">${pic(k)}<div><h3>${L(p[0],EN[k][0])}</h3><b>${p[1]}</b>${L(p[2],EN[k][1])}</div></a></li>`).join('');
+$('#grid').innerHTML=Object.entries(P).map(([k,p])=>`<li><a data-demo href="#demo">${pic(k)}<div><h3>${L(p[0],EN[k][0])}</h3><b>${p[1]}</b>${L(p[2],EN[k][1])}</div></a></li>`).join('');
 
 // Adverts that stand off the paper. box = x,y,w,h on a 583 x 1654 sheet; turn = printed sideways
 const ADS={
@@ -230,12 +234,12 @@ const STOPS=[
  {k:'st3',say:'מקום לכותרת גדולה, לפרטים ולמספר.',en:'Room for a big headline, the details and your number.'},
  {k:'full',say:'מהיום כולם מדברים עליכם. צד שלם של הגליון, רק שלכם: לקמפיין גדול, להשקה, לכל מה שחייב להיכנס לכל אחד לראש.',en:'Get everyone talking about you. A whole side of the luach, only yours: for a big campaign, a launch, or anything that has to stick in every mind.'}];
 const add=h=>$('#stage').insertAdjacentHTML('beforeend',`<div class="cap">${h}</div>`);
-for(const a of STOPS){const p=P[a.k];a.url=()=>url(p);add(`<h2>${L(p[0],EN[a.k][0])}</h2><div class="price">${p[1]}</div><p>${L(a.say+' '+p[2]+'.',a.en+' '+EN[a.k][1]+'.')}</p><a class="btn" data-k="${a.k}" href="${url(p)}" target="_blank" rel="noopener">${L('הזמן עכשיו','Book now')}</a>`)}
+for(const a of STOPS){const p=P[a.k];add(`<h2>${L(p[0],EN[a.k][0])}</h2><div class="price">${p[1]}</div><p>${L(a.say+' '+p[2]+'.',a.en+' '+EN[a.k][1]+'.')}</p><a class="btn" data-demo href="#demo">${L('הזמן עכשיו','Book now')}</a>`)}
 add(`<h2>${L('מחר בבוקר, עם הקפה, יקראו גם עליכם','Tomorrow morning, over coffee, they will read about you too')}</h2><p>${L('בוחרים גודל, שולחים את המודעה, ואנחנו מדפיסים.','Choose a size, send us your advert, and we print it.')}</p><a class="btn" href="#prices">${L('לכל המחירים','All prices')}</a>`);
-stage.insertAdjacentHTML('beforeend','<a id="hot" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a><div id="hint">'+L('גללו למטה','Scroll down')+'</div><div id="bar"></div>');
+stage.insertAdjacentHTML('beforeend','<a id="hot" data-demo href="#demo" tabindex="-1" aria-hidden="true"></a><div id="hint">'+L('גללו למטה','Scroll down')+'</div><div id="bar"></div>');
 // language: the button, #en in the address, and the last choice in this browser
 const setLang=(l,keep)=>{const h=document.documentElement;h.lang=l;h.dir=l=='en'?'ltr':'rtl';document.title=l=='en'?'Luach Hayom London':'לוח היום לונדון';
- $('#lang').setAttribute('aria-label',l=='en'?'לעברית':'Switch to English');document.querySelectorAll('[data-k]').forEach(a=>a.href=url(P[a.dataset.k]));
+ $('#lang').setAttribute('aria-label',l=='en'?'לעברית':'Switch to English');
  if(keep)try{localStorage.setItem('luach-lang',l)}catch(e){}};
 {let l='';try{l=localStorage.getItem('luach-lang')||''}catch(e){}if(location.hash=='#en')l='en';setLang(l=='en'?'en':'he')}
 $('#lang').onclick=()=>setLang(document.documentElement.lang=='en'?'he':'en',1);
@@ -248,6 +252,7 @@ const film=$('#film'),fx=film.getContext('2d'),NF=30,fr=[],pad=i=>String(i).padS
 const get=(src,cb)=>{const m=new Image();m.onload=()=>{m.ok=1;dirty=true;cb&&cb()};m.src=src;return m};
 const hq=[get('table/open.jpg',()=>{for(let i=0;i<NF-3;i++)fr[i]=get('table/'+pad(i)+'.jpg')}),get('table/landed.jpg')],blur=get('table/blur.jpg');
 let vw=1,vh=1,ph=1,phone=false;
+const ex=[];let exb={};const more=()=>{if(ex.length)return;ex[0]=get('table/x00.jpg',()=>{exb=get('table/xb.jpg');for(let i=NF-1;i>0;i--)ex[i]=get('table/x'+pad(i)+'.jpg')})};
 const place=()=>{const k=Math.max(vw/16,ph/9),w=k*16,h=k*9,x=Math.min(0,Math.max(vw-w,vw*(phone?.5:.31)-w*.31));return[x,(ph-h)*.5,w,h]};
 let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){}
 if(!R)document.body.classList.add('flat');else{
@@ -260,16 +265,16 @@ const key=new T.DirectionalLight('#fff0da',1.9);key.castShadow=true;key.shadow.m
 
 // steam, drawn in screen space above the cup
 const ortho=new T.OrthographicCamera(0,1,0,1,-1,1),S2=new T.Scene();
-const sm=new T.ShaderMaterial({transparent:true,depthTest:false,uniforms:{t:{value:0},a:{value:1}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',side:T.DoubleSide,
-fragmentShader:`varying vec2 u;uniform float t,a;
-float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+const noise=new T.DataTexture(Uint8Array.from({length:65536},()=>Math.random()*256),128,128);noise.wrapS=noise.wrapT=T.RepeatWrapping;noise.minFilter=noise.magFilter=T.LinearFilter;noise.needsUpdate=true;
+const sm=new T.ShaderMaterial({transparent:true,depthTest:false,uniforms:{t:{value:0},a:{value:1},nz:{value:noise}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',side:T.DoubleSide,
+fragmentShader:`varying vec2 u;uniform float t,a;uniform sampler2D nz;
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return texture2D(nz,(i+f+.5)/128.).r;}
 float fb(vec2 p){float v=0.,k=.5;for(int i=0;i<5;i++){v+=k*n(p);p=p*2.03+7.1;k*=.5;}return v;}
 void main(){float y=u.y;float x=(u.x-.5);
  x+=(fb(vec2(y*1.7-t*.28,3.))-.5)*.55*y+(fb(vec2(y*4.-t*.5,9.))-.5)*.16*y;
  float w=mix(.13,.34,y);float m=exp(-x*x/(w*w)*1.6);
  vec2 q=vec2(x*5.,y*2.2-t*.42);float d=fb(q+fb(q*1.3+vec2(0.,-t*.2))*1.5);
- float s=smoothstep(.36,.82,d);float r=1.-abs(2.*fb(q*.9+4.)-1.);s=s*.75+pow(r,7.)*.5;
+ float s=smoothstep(.36,.82,d);float r=1.-abs(2.*fb(q*.9+4.)-1.);s=s*.75+pow(max(r,0.),7.)*.5;
  float e=smoothstep(0.,.10,y)*pow(1.-y,1.25);
  gl_FragColor=vec4(vec3(1.,.965,.92),clamp(s*m*e*a,0.,.8));}`});
 const st=new T.Mesh(new T.PlaneGeometry(1,1),sm);S2.add(st);
@@ -303,7 +308,7 @@ for(const k in ADS){const a=ADS[k],L=LAYERS[k],[,,bw,bh]=a.box;a.g=spot(SH[a.s],
   for(let i=l.t<3?n:0;i<=n;i++){const m=new T.Mesh(geo,i==n?top:body);m.position.z=(i-n)*.0055;m.castShadow=i==n;m.receiveShadow=i==n;if(i==n)m.renderOrder=++ord;p.add(m)}
   p.position.set((l.x+l.w/2-.5)*w,(.5-l.y-l.h/2)*h,.028);p.z=l.z;p.n=n*.0055;inn.add(p);return p})}
 
-const size=()=>{vw=stage.clientWidth;vh=stage.clientHeight;phone=vw<=760;ph=phone?vh*.66:vh;R.setSize(vw,vh,false);
+const size=()=>{vw=stage.clientWidth;vh=stage.clientHeight;phone=vw<=760;ph=phone?vh*.66:vh;if(phone)more();R.setSize(vw,vh,false);
  const d=Math.min(devicePixelRatio||1,2);film.width=vw*d;film.height=vh*d;fx.setTransform(d,0,0,d,0,0);fx.imageSmoothingQuality='high';cam.aspect=vw/vh;cam.updateProjectionMatrix();
  ortho.right=vw;ortho.bottom=vh;ortho.updateProjectionMatrix();dirty=true};
 const ro=new ResizeObserver(size);ro.observe(stage);
@@ -314,6 +319,7 @@ let mx=0,my=0,sx_=0,sy_=0;addEventListener('pointermove',e=>{if(e.pointerType=='
 const M0=4,iSwap=STOPS.findIndex(a=>a.k=='sq2')+M0,iFull=STOPS.length+M0-1;
 for(const k in ADS){const w=STOPS.map((x,i)=>x.k==k?i+M0:-1).filter(i=>i>0);ADS[k].from=w[0];ADS[k].to=w[w.length-1]}
 
+const EXH=384/720;
 const draw=(t,time)=>{ // t: 0 .. N-1, one unit per chapter
  const end=N-1,back_=step(end-.78,end-.12,t),out=step(1.45,2,t)*(1-back_),[X,Y,IW,IH]=place(),tm=calm?0:time;
  sx_+=(mx-sx_)*.07;sy_+=(my-sy_)*.07;
@@ -322,6 +328,9 @@ const draw=(t,time)=>{ // t: 0 .. N-1, one unit per chapter
  if(!im?.ok){im=hq[0];for(let k=i;k>=0;k--)if(fr[k]?.ok){im=fr[k];break}}
  fx.globalAlpha=1;fx.fillStyle='#150c07';fx.fillRect(0,0,vw,vh);
  const zoom=1+(calm?0:.012*Math.sin(time*.25))*(1-p)*(1-out)+.06*out,zx=X+IW*.31*(1-zoom),zy=Y+IH*.5*(1-zoom);
+ if(phone&&zy+IH*zoom<vh){let k=im==hq[0]?0:im==hq[1]?NF-1:Math.max(0,fr.indexOf(im));while(k>0&&!ex[k]?.ok)k--;const by=zy+IH*zoom-1,w=IW*zoom*.68,h=IH*zoom*EXH;
+  const lay=m=>{if(!m?.ok)return;fx.drawImage(m,zx,by,w,h);if(zx+w<vw){fx.save();fx.translate(2*(zx+w)-1,0);fx.scale(-1,1);fx.drawImage(m,zx,by,w,h);fx.restore()}};
+  if(out<1)lay(ex[k]);if(out>0){fx.globalAlpha=out;lay(exb);fx.globalAlpha=1}}
  if(im.ok&&out<1)fx.drawImage(im,zx,zy,IW*zoom,IH*zoom);
  if(out>0&&blur.ok){fx.globalAlpha=out;fx.drawImage(blur,zx,zy,IW*zoom,IH*zoom)}
  R.clear();
@@ -355,7 +364,7 @@ const draw=(t,time)=>{ // t: 0 .. N-1, one unit per chapter
   R.render(S,cam);
  }
  caps.forEach((c,j)=>{const o=clamp(1-(Math.abs(t-j)-.28)/.14);c.style.opacity=o;c.style.visibility=o>.01?'visible':'hidden'});
- const at_=STOPS[Math.round(t)-M0],hot=$('#hot');hot.style.display=at_&&Math.abs(t-Math.round(t))<.3?'block':'none';if(at_){const u=at_.url();if(hot.dataset.u!==u)hot.dataset.u=hot.href=u}
+ const at_=STOPS[Math.round(t)-M0],hot=$('#hot');hot.style.display=at_&&Math.abs(t-Math.round(t))<.3?'block':'none';
  $('#hint').style.opacity=t<.2?1:0;$('#bar').style.transform=`scaleX(${t/end})`;
 };
 const story=$('#story'),goal=()=>{const r=story.getBoundingClientRect();return clamp(-r.top/(r.height-stage.clientHeight))*(N-1)};
