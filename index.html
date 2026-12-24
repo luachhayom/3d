@@ -57,7 +57,10 @@ html[lang=he] span[lang=en],html[lang=en] span[lang=he]{display:none!important}
 .cap p{margin-top:14px;font-size:18px;max-width:30em}
 .cap .price{font-size:clamp(44px,5.6vw,80px);font-weight:800;line-height:1;color:var(--sun);margin-top:12px;direction:ltr;text-align:right}html[lang=en] .cap .price,html[lang=en] #grid b{text-align:left}
 .cap .btn{margin-top:22px}
-#hint{position:absolute;z-index:2;bottom:18px;left:50%;transform:translateX(-50%);font-size:15px}
+#hint{position:absolute;z-index:4;bottom:26px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;min-height:56px;padding:0 24px;border:0;border-radius:99px;background:var(--sun);color:var(--ink);font:800 19px/1 Rubik,Arial,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:opacity .35s,visibility .35s}
+#hint:hover{background:#fff}#hint svg{width:24px;height:30px;overflow:visible}#hint path{fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;animation:down 1.5s ease-in-out infinite}#hint path+path{animation-delay:.18s}
+@keyframes down{0%{transform:translateY(-7px);opacity:0}40%,65%{transform:none;opacity:1}100%{transform:translateY(8px);opacity:0}}
+#hint.small{left:auto;inset-inline-end:18px;transform:none;min-height:0;width:54px;height:54px;padding:0;justify-content:center}#hint.small span{display:none!important}
 #hot{position:absolute;z-index:2;left:4vw;width:50vw;top:14%;bottom:12%;display:none}
 #bar{position:absolute;z-index:3;bottom:0;right:0;height:4px;width:100%;background:var(--sun);transform:scaleX(0);transform-origin:right}
 @media(max-width:760px){
@@ -68,7 +71,7 @@ html[lang=he] span[lang=en],html[lang=en] span[lang=he]{display:none!important}
  #hot{left:0;width:100%;top:12%;bottom:36%}
  .cap h1{font-size:31px}.cap h2{font-size:28px}.cap p{font-size:16px;margin-top:8px}
  .cap .price{font-size:42px;margin-top:4px}.cap .btn{margin-top:12px}
- #hint{bottom:8px}
+ #hint{bottom:18px}
 }
 @media(max-width:760px) and (max-height:680px){.cap{padding:4px 20px 10px}.cap h1{font-size:28px}.cap h2{font-size:24px}.cap .price{font-size:32px}.cap p{font-size:15px;line-height:1.4;margin-top:5px}.cap .btn{margin-top:8px;min-height:44px}}
 .flat #story{height:auto}.flat #stage{position:static;height:auto;padding:90px 20px 30px}
@@ -243,7 +246,7 @@ const STOPS=[
 const add=h=>$('#stage').insertAdjacentHTML('beforeend',`<div class="cap">${h}</div>`);
 for(const a of STOPS){const p=P[a.k];add(`<h2>${L(p[0],EN[a.k][0])}</h2><div class="price">${p[1]}</div><p>${L(a.say+' '+p[2]+'.',a.en+' '+EN[a.k][1]+'.')}</p><a class="btn" data-demo href="#demo">${L('הזמן עכשיו','Book now')}</a>`)}
 add(`<h2>${L('מחר בבוקר, עם הקפה, יקראו גם עליכם','Tomorrow morning, over coffee, they will read about you too')}</h2><p>${L('בוחרים גודל, שולחים את המודעה, ואנחנו מדפיסים.','Choose a size, send us your advert, and we print it.')}</p><a class="btn" href="#prices">${L('לכל המחירים','All prices')}</a>`);
-stage.insertAdjacentHTML('beforeend','<a id="hot" data-demo href="#demo" tabindex="-1" aria-hidden="true"></a><div id="hint">'+L('גללו למטה','Scroll down')+'</div><div id="bar"></div>');
+stage.insertAdjacentHTML('beforeend','<a id="hot" data-demo href="#demo" tabindex="-1" aria-hidden="true"></a><button id="hint" type="button" aria-label="גללו למטה, scroll down">'+L('גללו למטה, זה רק מתחיל','Scroll down, it is only the start')+'<svg viewBox="0 0 24 30" aria-hidden="true"><path d="M4 5l8 8 8-8"/><path d="M4 17l8 8 8-8"/></svg></button><div id="bar"></div>');
 // language: the button, #en in the address, and the last choice in this browser
 const setLang=(l,keep)=>{const h=document.documentElement;h.lang=l;h.dir=l=='en'?'ltr':'rtl';document.title=l=='en'?'Luach Hayom London':'לוח היום לונדון';
  $('#lang').setAttribute('aria-label',l=='en'?'לעברית':'Switch to English');
@@ -351,27 +354,32 @@ const magazine=()=>{const o=new T.Group(),mt=(no,b)=>new T.MeshStandardMaterial(
   lv.forEach((l,i)=>{const e=ease(p-i),z=mix(tl+.004+(n-i)*.0035,tr+.004+(i+1)*.0035,e);shape(l,Math.PI*e,z)})};
  o.visible=false;S.add(o);return o};
 const EXH=384/720;
+const WD={x:.309375,y:1.209375,w:1.04375,h:1.51328125,s:.32421875};let strip={},wood={},vel=0;hq[0].addEventListener('load',()=>{strip=get('table/strip.jpg');wood=get('table/wood.jpg')});
+// how far the table has moved up, in pixels. It ends on a whole number of planks, so the film is back in place for the landing
+const slideAt=(s,IW)=>{const all=Math.max(1,Math.round(5.6*vh/(IW*WD.h)))*IW*WD.h,A=3.15,B=N-1.12,a=.035*vh*(clamp(s,1,A)-1),x=clamp((s-A)/(B-A)),q=.1,k=x<q?x*x/(2*q):x>1-q?1-q-(1-x)*(1-x)/(2*q):x-q/2;return[a+(all-.035*vh*(A-1))*k/(1-q),all]};
 // s runs over all chapters; the scene stands still on the table while the thick paper comes and goes
 const draw=(s,time)=>{const real=s<1?s:s<3?1+.2*(s-1):s<4?1.4+.6*(s-3):s-2;let t=Math.min(real,first?got<want&&real<N-3.7?2.2:99:got<want&&real>N-3.13?99:1.4); // t: 0 .. N-1, one unit per chapter
- const end=N-3,back_=step(end-.78,end-.12,t),out=step(1.45,2,t)*(1-back_),[X,Y,IW,IH]=place(),tm=calm?0:time;
+ const end=N-3,back_=step(end-.78,end-.12,t),out=step(1.45,2,t)*(1-back_),[X,Y,IW,IH]=place(),tm=calm?0:time,[sl,all]=slideAt(s,IW),fsl=s>N/2?sl-all:sl;
  sx_+=(mx-sx_)*.07;sy_+=(my-sy_)*.07;
  // film
  const p=clamp((t-.1)/.86),i=Math.round(p*(NF-1));let im=p<=0?hq[0]:i>=NF-3&&hq[1].ok?hq[1]:fr[i];
  if(!im?.ok){im=hq[0];for(let k=i;k>=0;k--)if(fr[k]?.ok){im=fr[k];break}}
  fx.globalAlpha=1;fx.clearRect(0,0,vw,vh);
- const zoom=1+(calm?0:.012*Math.sin(time*.25))*(1-p)*(1-out)+.06*out,zx=X+IW*.31*(1-zoom),zy=Y+IH*.5*(1-zoom);
- if(phone&&zy+IH*zoom<vh){let k=im==hq[0]?0:im==hq[1]?NF-1:Math.max(0,fr.indexOf(im));while(k>0&&!ex[k]?.ok)k--;const by=zy+IH*zoom-1,w=IW*zoom*.68,h=IH*zoom*EXH;
+ const zoom=1+(calm?0:.012*Math.sin(time*.25))*(1-p)*(1-out),zx=X+IW*.31*(1-zoom),zy=Y+IH*.5*(1-zoom)-fsl;
+ if(wood.ok&&s>1){const tw=IW*WD.w,th=IW*WD.h,x0=X+IW*WD.x,y0=Y+IH+IW*WD.y-sl;for(let y=y0-Math.ceil((y0)/th)*th;y<vh;y+=th)for(let x=x0-Math.ceil(x0/tw)*tw;x<vw;x+=tw)fx.drawImage(wood,x,y,tw+.5,th+.5);
+  if(strip.ok&&out<1&&p>=1){fx.globalAlpha=clamp(1-out*2.4);fx.drawImage(strip,zx,zy+IH*zoom-1,IW*zoom,IW*zoom*WD.s)}}
+ else if(phone&&zy+IH*zoom<vh){let k=im==hq[0]?0:im==hq[1]?NF-1:Math.max(0,fr.indexOf(im));while(k>0&&!ex[k]?.ok)k--;const by=zy+IH*zoom-1,w=IW*zoom*.68,h=IH*zoom*EXH;
   const lay=m=>{if(!m?.ok)return;fx.drawImage(m,zx,by,w,h);if(zx+w<vw){fx.save();fx.translate(2*(zx+w)-1,0);fx.scale(-1,1);fx.drawImage(m,zx,by,w,h);fx.restore()}};
   if(out<1)lay(ex[k]);if(out>0){fx.globalAlpha=out;lay(exb);fx.globalAlpha=1}}
- if(im.ok&&out<1)fx.drawImage(im,zx,zy,IW*zoom,IH*zoom);
- if(out>0&&blur.ok){fx.globalAlpha=out;fx.drawImage(blur,zx,zy,IW*zoom,IH*zoom)}
+ if(im.ok&&out<1)fx.globalAlpha=wood.ok&&s>1?clamp(1-out*2.4):1,fx.drawImage(im,zx,zy,IW*zoom,IH*zoom);
+ fx.globalAlpha=1;if(wood.ok&&s>1){fx.fillStyle=`rgba(20,10,4,${.5*out})`;fx.fillRect(0,0,vw,vh)}else if(out>0&&blur.ok){fx.globalAlpha=out;fx.drawImage(blur,zx,zy,IW*zoom,IH*zoom)}
  R.clear();
  // steam
- const j=p*(T0.cup.length-1),a0=T0.cup[Math.floor(j)],a1=T0.cup[Math.ceil(j)],q=j%1,cx=X+IW*mix(a0[0],a1[0],q),cy=Y+IH*mix(a0[1],a1[1],q),cr=IW*mix(a0[2],a1[2],q);
+ const j=p*(T0.cup.length-1),a0=T0.cup[Math.floor(j)],a1=T0.cup[Math.ceil(j)],q=j%1,cx=X+IW*mix(a0[0],a1[0],q),cy=Y+IH*mix(a0[1],a1[1],q)-fsl,cr=IW*mix(a0[2],a1[2],q);
  const above=ease(p*1.4),sh=cr*mix(4.6,3,above);st.scale.set(cr*mix(3.4,2.6,above),-sh,1);st.position.set(cx,cy-sh/2+cr*mix(.16,.7,above),0);sm.uniforms.t.value=calm?3:time;sm.uniforms.a.value=(1-out)*mix(1,.6,above)*(calm?.8:mix(.8,1.0,1-p)+Math.max(0,1.2-time*.35));
  if(out<1)R.render(S2,ortho);
  if(t>.96){ // the crisp sheet covers the photographed one from the moment it lands
-  const c=T0.sheet,px=X+IW*(c[0][0]+c[1][0]+c[2][0]+c[3][0])/4,py=Y+IH*(c[0][1]+c[2][1])/2,hp=IH*(c[2][1]-c[0][1]),P0=at(px,py,H*vh/(2*tan*hp));
+  const c=T0.sheet,px=X+IW*(c[0][0]+c[1][0]+c[2][0]+c[3][0])/4,py=Y+IH*(c[0][1]+c[2][1])/2-fsl,hp=IH*(c[2][1]-c[0][1]),P0=at(px,py,H*vh/(2*tan*hp));
   const k=clamp(t-M0,0,STOPS.length-1),lo=Math.floor(k),hi=Math.min(lo+1,STOPS.length-1),e=step(.2,.8,k-lo),A=ADS[STOPS[lo].k],B=ADS[STOPS[hi].k],tl=step(M0-.5,M0,t)*(1-back_);
   const spin=Math.PI*(step(2.3,2.8,t)+step(3.3,3.72,t)); // the whole sheet turns to its other side, then back to the front
   const land=step(iFull-.5,iFull-.05,t),fa=(a,s)=>a.turn?fit(4.5,1.9,phone?1:1.16):fit(a.w<1?1.5:1.8,Math.max(1.15,a.h+.45));
@@ -384,11 +392,11 @@ const draw=(s,time)=>{const real=s<1?s:s<3?1+.2*(s-1):s<4?1.4+.6*(s-3):s-2;let t
   const look=.20*sx_+(calm?0:.13*Math.sin(time*.55)),nod=.12*sy_+(calm?0:.05*Math.sin(time*.43));
   const ty=(phone?.22:.34)*mix(1,.62,land)+look,tx=-.10+nod*.6-.16*land;
   SH.forEach((o,n)=>{const off=n?1-sw:swA;o.tilt.visible=n?sw>.002&&t<end-.2:off<.998;if(!o.tilt.visible)return;
-   const target=V(P1.x-(cxx*Math.cos(ty)),P1.y-cyy*(1-(n?land:0)),P1.z);
+   const target=V(P1.x-(cxx*Math.cos(ty)),P1.y-cyy*(1-(n?land:0))+(calm?0:2*tan*d*.028*Math.sin(2*Math.PI*s)),P1.z);
    o.tilt.position.lerpVectors(n?target:P0,target,n?1:out).add(V((n?6.5:-6.5)*(phone?.5:1)*off,(n?-.8:1)*off,-3*off));
-   o.tilt.rotation.set(tx*out,ty*out+(n?1.7:-1.5)*off,.02*out+(n?-.3:.25)*off);
+   o.tilt.rotation.set((tx-clamp(vel*.2,-.34,.34))*out,ty*out+(n?1.7:-1.5)*off,.02*out+(n?-.3:.25)*off);
    o.roll.rotation.z=n?-Math.PI/2*land:0;o.flip.rotation.y=n?Math.PI*flip:spin;
-   o.bend(n?.12*(1-land):out*(1-tl)*.7+.08*out*tl,tm*.5,n?0:curl)});
+   o.bend((n?.12*(1-land):out*(1-tl)*.7+.08*out*tl)+out*(1-land)*Math.min(.55,Math.abs(vel)*.3),tm*.5,n?0:curl)});
   const op=step(.96,1,t);SH[0].m.forEach(m=>m.material.opacity=op);
   for(const k in ADS){const a=ADS[k];let l=(a.from==M0?step(M0-.27,M0-.02,t):step(a.from-.6,a.from-.1,t))*(1-step(a.to+.25,a.to+.6,t));if(a.turn)l=step(a.from-.35,a.from,t)*(1-step(a.to+.12,a.to+.3,t));
    a.g.visible=l>.001;if(!a.g.visible)continue;
@@ -396,26 +404,29 @@ const draw=(s,time)=>{const real=s<1?s:s<3?1+.2*(s-1):s<4?1.4+.6*(s-3):s-2;let t
    a.pieces.forEach((p,i)=>{p.position.z=.028+p.n*l+p.z*(a.turn?1.15:a.h<.3?.75:1)*l*(calm?1:1+.10*Math.sin(time*1.1+i*1.7))})}
   let KT=P1;
   if(s>1.1&&s<2.85){mag=mag||magazine();mag.visible=true;const dm=P0.length()*.78,w=2*tan*dm*cam.aspect*(phone?.84:.5)/(2*PW),hh=2*tan*dm*(phone?.46:.72)/PH,sc=Math.min(w,hh),i=step(1.2,1.6,s),o=step(2.42,2.8,s);
-   const c=at(vw*(phone?.5:.31),vh*(phone?.385:.53),dm);mag.scale.setScalar(sc);mag.position.copy(c).add(V(-(1-i)*1.6*w*PW*2-o*0,o*2*tan*dm*1.1-(1-i)*.6,(1-i+o)*.8));mag.rotation.set(-.30,(phone?.05:.12)+.08*sx_,(1-i)*.35-.02+o*.25);
+   const c=at(vw*(phone?.5:.31),vh*(phone?.385:.53),dm);mag.scale.setScalar(sc);mag.position.copy(c).add(V(-(1-i)*1.6*w*PW*2,o*2*tan*dm*1.1-(1-i)*.6+(s-2)*2*tan*dm*.05,(1-i+o)*.8));mag.rotation.set(-.30,(phone?.05:.12)+.08*sx_,(1-i)*.35-.02+o*.25);
    mag.turn(calm?(s<2.05?3:7):3*clamp((s-1.6)/.26)+4*clamp((s-2.04)/.2));KT=c}else if(mag)mag.visible=false;
   key.target.position.copy(KT);key.position.copy(KT).add(V(-4.2,5,7));
   R.render(S,cam);
  }
  t=real;
- caps.forEach((c,j)=>{const o=clamp(1-(Math.abs(s-j)-.28)/.14);c.style.opacity=o;c.style.visibility=o>.01?'visible':'hidden'});
+ caps.forEach((c,j)=>{const o=clamp(1-(Math.abs(s-j)-.28)/.14);c.style.opacity=o;c.style.visibility=o>.01?'visible':'hidden';const y=calm||j==0&&s<0?0:(j-s)*vh*(phone?.26:.55);c.style.transform=phone?`translateY(${y}px)`:`translateY(calc(-50% + ${y}px))`});
  const at_=STOPS[Math.round(t)-M0],hot=$('#hot');hot.style.display=at_&&Math.abs(t-Math.round(t))<.3?'block':'none';
- $('#hint').style.opacity=s<.2?1:0;$('#bar').style.transform=`scaleX(${s/(N-1)})`;
+ const hv=s<.22||(idle&&s<N-1.3),hs=s>=.22;hint.classList.toggle('small',hs);hint.style.opacity=hv?1:0;hint.style.visibility=hv?'visible':'hidden';$('#bar').style.transform=`scaleX(${s/(N-1)})`;
 };
 {const js=(u,cb)=>{const e=document.createElement('script');e.src=u;e.onload=cb;document.head.append(e)},go=()=>js('pix1.js',()=>js('pix2.js'));hq[0].ok?go():(hq[0].addEventListener('load',go),hq[0].addEventListener('error',go))}
 const story=$('#story'),goal=()=>{const r=story.getBoundingClientRect();return clamp(-r.top/(r.height-stage.clientHeight))*(N-1)};
-let cur=0,last=0;size();cur=goal();
+let cur=0,last=0,moved=0,idle=false;const hint=$('#hint');size();cur=goal();addEventListener('scroll',()=>{moved=performance.now()},{passive:true});
+hint.onclick=()=>{const u=(story.offsetHeight-stage.clientHeight)/(N-1),top=story.getBoundingClientRect().top+scrollY;scrollTo({top:top+(Math.floor(goal()+.15)+1)*u,behavior:calm?'auto':'smooth'})};
 window.__draw=t=>{window.__hold=true;draw(t,6)};
 const loop=ms=>{requestAnimationFrame(loop);if(window.__hold)return;const dt=Math.min(.05,(ms-last)/1000);last=ms;
  const g=goal();if(story.getBoundingClientRect().bottom<0)return;
- const was=cur;cur=calm?g:Math.abs(g-cur)<.0005?g:cur+(g-cur)*(1-Math.exp(-dt*8));
- if(calm&&was===cur&&!dirty)return;dirty=false;draw(cur,ms/1000)};
+const nap=ms-moved;idle=nap>2600;const peek=!calm&&g<.004&&first&&nap>2600?.2*Math.max(0,Math.sin((nap-2600)/5200*2*Math.PI))**2*(((nap-2600)/5200)%1<.5):0;
+ const was=cur;cur=calm?g:peek?peek:Math.abs(g-cur)<.0005?g:cur+(g-cur)*(1-Math.exp(-dt*8));
+ if(calm&&was===cur&&!dirty)return;dirty=false;vel+=((dt?(cur-was)/dt:0)*!calm-vel)*(1-Math.exp(-dt*7));draw(cur,ms/1000)};
 requestAnimationFrame(loop);
 }
+const cards=[...document.querySelectorAll('#grid li')];if(!calm){cards.forEach(c=>c.style.willChange='transform');const ride=()=>{requestAnimationFrame(ride);const g=$('#grid').getBoundingClientRect();if(g.bottom<-200||g.top>innerHeight+400)return;cards.forEach((c,i)=>{const col=c.offsetLeft/Math.max(1,$('#grid').offsetWidth),y=g.top+c.offsetTop-$('#grid').offsetTop,k=Math.min(1,Math.max(0,(innerHeight*1.02-y)/(innerHeight*.45)-col*.22)),e=1-(1-k)**3;c.style.transform=`perspective(1100px) translateY(${(1-e)*110}px) rotateX(${(1-e)*-24}deg)`})};ride()}
 // the daily email in depth: turns with the scroll and the mouse
 const sc=$('#scene'),wd=$('#world'),vid=$('#vid');let gx=0,qx=0,qy=0;
 addEventListener('pointermove',e=>{if(e.pointerType=='mouse'){gx=e.clientX/innerWidth*2-1}});
