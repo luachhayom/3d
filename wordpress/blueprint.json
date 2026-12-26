@@ -34,7 +34,7 @@
   },
   {
    "step": "runPHP",
-   "code": "<?php require_once '/wordpress/wp-load.php';\nupdate_option('woocommerce_coming_soon','no'); update_option('woocommerce_onboarding_profile',['skipped'=>true]); update_option('woocommerce_task_list_hidden','yes');\nupdate_option('timezone_string','Europe/London'); update_option('permalink_structure','/%postname%/'); update_option('blogname','לוח היום לונדון');\nupdate_option('woocommerce_bacs_settings',['enabled'=>'yes','title'=>'הזמנת ניסיון, בלי תשלום','description'=>'זו רק בדיקה. לא יורד כסף.']);\nif(function_exists('lh_setup')) lh_setup(); flush_rewrite_rules();"
+   "code": "<?php require_once '/wordpress/wp-load.php';\nupdate_option('woocommerce_coming_soon','no'); update_option('woocommerce_onboarding_profile',['skipped'=>true]); update_option('woocommerce_task_list_hidden','yes');\nupdate_option('timezone_string','Europe/London'); update_option('permalink_structure','/%postname%/'); update_option('blogname','לוח היום לונדון');\nupdate_option('woocommerce_bacs_settings',['enabled'=>'yes','title'=>'הזמנת ניסיון, בלי תשלום','description'=>'זו רק בדיקה. לא יורד כסף.']);\ndelete_transient('_wc_activation_redirect'); if(function_exists('lh_setup')) lh_setup(); flush_rewrite_rules();"
   },
   {
    "step": "setSiteLanguage",
